@@ -1,9 +1,18 @@
 {
+  "@deepseek-ai/dsh-client-ui-connectors": {
+    "attr": "client-ui-connectors",
+    "pname": "dsh-client-ui-connectors",
+    "description": "Adds a Connectors tab to Plugins for viewing, installing, and opening the official connectors.",
+    "descriptionZh": "在“插件”页新增“连接器”标签，可查看、安装和打开官方连接器。",
+    "descriptionJa": "「プラグイン」に「コネクタ」タブを追加し、公式コネクタの確認、インストール、表示を行えます。",
+    "requiresWeb": true,
+    "platforms": []
+  },
   "@deepseek-ai/dsh-cua-bundle": {
     "attr": "cua-bundle",
     "pname": "dsh-cua-bundle",
     "description": "Allow the agent to directly control applications on your computer.",
-    "descriptionZh": "允许 agent 直接操作电脑上的应用程序。",
+    "descriptionZh": "允许智能体直接操作电脑上的应用程序。",
     "descriptionJa": "エージェントがパソコン上のアプリを直接操作できるようにします。",
     "requiresWeb": true,
     "platforms": [
@@ -15,7 +24,7 @@
     "attr": "cua-mcp",
     "pname": "dsh-cua-mcp",
     "description": "Serve Computer Use to Codex, Claude Code, and other MCP clients from the cua-mcp profile: cua_run_code runs persistent programs against desktop applications, and cua_reset clears them.",
-    "descriptionZh": "通过 cua-mcp profile 向 Codex、Claude Code 等 MCP 客户端提供 Computer Use：cua_run_code 对桌面应用运行持久程序，cua_reset 清空程序环境。",
+    "descriptionZh": "通过 cua-mcp profile 向 Codex、Claude Code 等 MCP 客户端提供自动电脑操作能力：cua_run_code 对桌面应用运行持久程序，cua_reset 清空程序环境。",
     "descriptionJa": "cua-mcp プロファイルから Codex、Claude Code などの MCP クライアントに Computer Use を提供します。cua_run_code はデスクトップアプリに対して永続的なプログラムを実行し、cua_reset はそれをクリアします。",
     "requiresWeb": false,
     "platforms": []
@@ -140,9 +149,27 @@
   "@deepseek-ai/dsh-experimental-voice-input-bundle": {
     "attr": "experimental-voice-input-bundle",
     "pname": "dsh-experimental-voice-input-bundle",
-    "description": "Transcribe recordings locally with SenseVoice; first use requires installing dependencies.",
-    "descriptionZh": "在本机使用 SenseVoice 转写录音，首次使用需安装依赖。",
-    "descriptionJa": "ローカルの SenseVoice で録音を文字に起こします。初回利用時には依存関係のインストールが必要です。",
+    "description": "Dictate with DeepSeek cloud recognition through a DeepSeek account or API key, or download the local SenseVoice model.",
+    "descriptionZh": "登录 DeepSeek 账号或配置 API Key 后使用云端识别转写录音，也可以下载本地 SenseVoice 模型。",
+    "descriptionJa": "DeepSeek アカウントまたは API キーでクラウド認識を使って音声入力できます。ローカルの SenseVoice モデルをダウンロードすることもできます。",
+    "requiresWeb": true,
+    "platforms": []
+  },
+  "@deepseek-ai/dsh-office-frame-forwarding-bundle": {
+    "attr": "office-frame-forwarding-bundle",
+    "pname": "dsh-office-frame-forwarding-bundle",
+    "description": "Experimental native read-only Office preview. Disabled by default; renders only in Desktop.",
+    "descriptionZh": "实验性原生 Office 只读预览。默认关闭，仅在 Desktop 中渲染。",
+    "descriptionJa": "実験的なネイティブ Office 読み取り専用プレビューです。既定では無効で、Desktop でのみ描画します。",
+    "requiresWeb": true,
+    "platforms": []
+  },
+  "@deepseek-ai/dsh-read-aloud-bundle": {
+    "attr": "read-aloud-bundle",
+    "pname": "dsh-read-aloud-bundle",
+    "description": "Read assistant replies aloud with DeepSeek cloud speech synthesis through a DeepSeek account or API key. Synthesis is billed per character.",
+    "descriptionZh": "登录 DeepSeek 账号或配置 API Key 后，朗读助手回复。使用 DeepSeek 云端语音合成，按字符计费。",
+    "descriptionJa": "DeepSeek アカウントまたは API Key で、DeepSeek のクラウド音声合成によりアシスタントの返信を読み上げます。合成は文字数に応じて課金されます。",
     "requiresWeb": true,
     "platforms": []
   },
