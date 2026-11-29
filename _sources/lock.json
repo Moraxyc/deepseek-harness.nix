@@ -341,15 +341,15 @@
     },
     "bundles.vision-toolkit": {
       "pname": "dsh-vision-toolkit",
-      "version": "0.1.53",
-      "rawVersion": "0.1.53",
-      "date": "2026-11-21",
+      "version": "0.1.54",
+      "rawVersion": "0.1.54",
+      "date": "2026-11-29",
       "src": {
         "fetcher": "github",
         "owner": "Anionex",
         "repo": "dsh-vision-toolkit",
-        "tag": "v0.1.53",
-        "hash": "sha256-PtZqDu6lrLlo32NwIvsawZw2FKCD/KF5gyS8HQA2EtE="
+        "tag": "v0.1.54",
+        "hash": "sha256-Py+FsTUvH50Hs6Eu3mKeyvEnmGOq8Zn7Ijbt2oLInpI="
       },
       "derived": {
         "pnpmDepsHash": {
