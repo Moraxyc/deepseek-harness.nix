@@ -212,15 +212,15 @@
     },
     "bundles.mneme": {
       "pname": "dsh-mneme",
-      "version": "0.17.2",
-      "rawVersion": "0.17.2",
-      "date": "2026-11-26",
+      "version": "0.18.0",
+      "rawVersion": "0.18.0",
+      "date": "2026-11-30",
       "src": {
         "fetcher": "github",
         "owner": "modusensus",
         "repo": "dsh-mneme",
-        "tag": "v0.17.2",
-        "hash": "sha256-0wFNypI3xnmpnwgf6k9OXMC6mLjuF2ky/bnuAyEBGHU="
+        "tag": "v0.18.0",
+        "hash": "sha256-NlFobGKMYBxvuQW5U0HEkugPVfUzTyl6Lyxvi1xDP4s="
       },
       "fingerprint": "sha256-EC9bv92qQKAtFapj/JwIaoSmRIVhnh47JeDvU9aq0qs="
     },
