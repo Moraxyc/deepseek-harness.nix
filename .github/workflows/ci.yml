@@ -24,6 +24,7 @@ jobs:
     outputs:
       packages: ${{ steps.filter.outputs.packages }}
       docs: ${{ steps.filter.outputs.docs }}
+      ci: ${{ steps.filter.outputs.ci }}
     steps:
       - name: Checkout repository
         if: github.event_name == 'push'
@@ -36,11 +37,17 @@ jobs:
         with:
           filters: |
             packages:
-              - "**"
-              - "!**/*.md"
-              - "!docs-site/**"
-              - "!LICENSE"
-              - "!.github/renovate.json"
+              - "_sources/**"
+              - "default.nix"
+              - "fetchrix.toml"
+              - "flake.lock"
+              - "flake.nix"
+              - "lib/**"
+              - "modules/**"
+              - "overlays/**"
+              - "pkgs/**"
+              - "!pkgs/docs-site/**"
+              - "scripts/**"
             docs:
               - "docs-site/**"
               - "lib/**"
@@ -48,6 +55,7 @@ jobs:
               - "flake.lock"
               - "flake.nix"
               - "default.nix"
+            ci:
               - ".github/workflows/ci.yml"
 
   build:
@@ -222,10 +230,62 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@v5
 
+  ci-smoke:
+    name: CI smoke check
+    needs: changes
+    if: >-
+      needs.changes.outputs.ci == 'true' &&
+      needs.changes.outputs.packages != 'true' &&
+      needs.changes.outputs.docs != 'true' &&
+      github.event_name != 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Free disk space for Nix
+        uses: wimpysworld/nothing-but-nix@v12
+
+      - name: Install Nix
+        uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+          extra_nix_config: |
+            accept-flake-config = true
+            build-dir = /nix/build
+            extra-trusted-substituters = https://nix-cache.qaq.li/moraxyc
+            extra-substituters = https://nix-cache.qaq.li/moraxyc
+            extra-trusted-public-keys = moraxyc:fLUN1qkE59zF7jNqc2paA06LcxLzcoBMyGfWLOKU2NY=
+
+      - name: Configure Cachix
+        uses: cachix/cachix-action@v17
+        with:
+          name: ${{ vars.CACHIX_CACHE_NAME || 'deepseek-harness-nix' }}
+          authToken: "${{ secrets.CACHIX_AUTH_TOKEN }}"
+          skipPush: ${{ github.event_name == 'pull_request' }}
+
+      # `cachix use` writes `substituters = ...` to the user config when missing,
+      # overriding `/etc/nix/nix.conf`'s `extra-substituters`. Re-append it here.
+      - name: Configure extra caches
+        run: |
+          set -euo pipefail
+          nix_conf="${XDG_CONFIG_HOME:-$HOME/.config}/nix/nix.conf"
+          mkdir -p "$(dirname "$nix_conf")"
+          cat >> "$nix_conf" <<'EOF'
+          extra-substituters = https://nix-cache.qaq.li/moraxyc
+          extra-trusted-public-keys = moraxyc:fLUN1qkE59zF7jNqc2paA06LcxLzcoBMyGfWLOKU2NY=
+          EOF
+
+      - name: Smoke check Nix and caches
+        run: |
+          set -euo pipefail
+          nix eval --raw .#packages.x86_64-linux.dsh.drvPath >/dev/null
+          nix build --no-link .#checks.x86_64-linux.publish-auto-updates
+
   merge-check:
     name: Merge Check
     if: always()
-    needs: [changes, build, docs-build]
+    needs: [changes, build, docs-build, ci-smoke]
     runs-on: ubuntu-latest
     steps:
       - name: Verify required checks
@@ -234,7 +294,8 @@ jobs:
           for result in \
             "${{ needs.changes.result }}" \
             "${{ needs.build.result }}" \
-            "${{ needs.docs-build.result }}"; do
+            "${{ needs.docs-build.result }}" \
+            "${{ needs.ci-smoke.result }}"; do
             case "$result" in
               success|skipped) ;;
               *) exit 1 ;;
