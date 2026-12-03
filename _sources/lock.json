@@ -322,19 +322,19 @@
     },
     "bundles.usage-stats": {
       "pname": "dsh-usage-stats",
-      "version": "0.3.8",
-      "rawVersion": "v0.3.8",
-      "date": "2026-11-08",
+      "version": "0.3.9",
+      "rawVersion": "v0.3.9",
+      "date": "2026-12-02",
       "src": {
         "fetcher": "github",
         "owner": "Ychris12138",
         "repo": "dsh-usage-stats",
-        "rev": "v0.3.8",
-        "hash": "sha256-KiTwmPto/No0o8XjeTgu6jOTOaz8K65nd37L3HC+F2c="
+        "rev": "v0.3.9",
+        "hash": "sha256-xJGqLqE+1Frn9vnEtNSGqicmAO3ESUN6aYC8mtjxTuU="
       },
       "derived": {
         "npmDepsHash": {
-          "hash": "sha256-UKIo4yCnlIc/K2Od67Ny6Uw3iKTDhKlSktN3NdzLDNA="
+          "hash": "sha256-A0zsrRcTr3wcld+AU+8ocGy53xwYia0Yc0SupZW579Q="
         }
       },
       "fingerprint": "sha256-hvt3s+1GpG/8UF98i8oCc8oLS1G6SZbRatATPevs37I="
