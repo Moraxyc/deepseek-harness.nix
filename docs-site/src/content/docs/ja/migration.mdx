@@ -121,6 +121,40 @@ managed プロファイルで無効にするには、`profiles.<name>.patch` の
 これらのバンドルを削除しても、データディレクトリに書き込まれた内容は削除されません。
 切り替える前に `$DSH_HOME` または設定したデータディレクトリをバックアップしてください。
 
+## `0.2.3-alpha.4`
+
+更新前に [`0.2.3-alpha.3`](https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.2.3-alpha.3)
+および [`0.2.3-alpha.4`](https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.2.3-alpha.4)
+の上流リリースノートを読んでください。
+
+### 新規オプションバンドル
+
+5 つの公式オプションバンドルが追加されました（いずれも `web` 構成が必要です）：
+
+- `bundles.client-ui-connectors`：プラグインページに公式コネクタとカスタム MCP サーバーを管理する「コネクタ」タブを追加します。
+- `bundles.client-ui-environment`：SSH 経由のリモートホスト実行に対応する実験的な実行環境セレクター。`openssh`（`ssh`、`ssh-keygen`）を `dsh` のランタイム `PATH` に追加しました。
+- `bundles.office-frame-forwarding-bundle`：実験的なネイティブ Office 読み取り専用プレビュー（既定では無効、Desktop でのみ描画）。
+- `bundles.read-aloud-bundle`：DeepSeek クラウド音声合成でアシスタントの返信を読み上げる実験的バンドル。
+- `bundles.session-auto-resume`：Host 再起動で中断されたセッションを再開する実験的バンドル。
+
+### 削除された行・パッケージとセッションエクスポートの変更
+
+- 上流で `cordis-inspect-providers`、`tool-executor-native`、
+  `tool-executor-ptc`、`tool-office` 行が削除され、
+  `@deepseek-ai/dsh-tool-executor-native`、
+  `@deepseek-ai/dsh-tool-executor-ptc`、`@deepseek-ai/dsh-tool-office` は
+  `@deepseek-ai/dsh-tool-registry-native`、
+  `@deepseek-ai/dsh-tool-registry-ptc`、`@deepseek-ai/dsh-tool-document` に
+  置き換えられました（Office ツールは `document_*` に改称）。削除された行を対象とするカスタムパッチは更新または削除してください。
+- `@deepseek-ai/dsh-session` から `Session`、`SessionStore`、
+  `appendPluginRecord`、`foldSurface` が `@deepseek-ai/dsh-session-store` へ
+  分割され（`Session.create` は `@deepseek-ai/dsh-session-data` を使う
+  `Session.fromData` に変更）、`@deepseek-ai/dsh-session/surface` サブパスが
+  削除されました。`bundles.better-sidebar`、`bundles.cpa`、`bundles.tui` には
+  Nix 側の互換パッチを含めていますが、カスタムや外部プラグインは対応が必要な場合があります。
+- Web および Desktop クライアントが React 19 に更新され、Linux の Office 描画は
+  WASM からネイティブの `@deepseek-ai/libreoffice-kit` バイナリに切り替わりました。
+
 ## `0.2.3-alpha.2`
 
 更新前に[上流のリリースノート](https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.2.3-alpha.2)を読んでください。

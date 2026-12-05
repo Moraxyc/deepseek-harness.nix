@@ -106,6 +106,41 @@ bundle 选择中删除 `bundles.personalized-recommendations`，并从 mutable p
 跨会话记忆请选择 `bundles.mneme` 或 `bundles.mnemon`。删除 bundle 不会删除这些插件
 写入数据目录的内容；切换前请备份 `$DSH_HOME` 或所配置的数据目录。
 
+## `0.2.3-alpha.4`
+
+升级前请阅读 [`0.2.3-alpha.3`](https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.2.3-alpha.3)
+与 [`0.2.3-alpha.4`](https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.2.3-alpha.4)
+的上游发行说明。
+
+### 新增可选 bundle
+
+新增 5 个官方可选 bundle（均需 `web` 组合）：
+
+- `bundles.client-ui-connectors`：在「插件」页新增「连接器」标签，用于管理官方连接器与自定义 MCP 服务器。
+- `bundles.client-ui-environment`：实验性执行环境选择器，支持通过 SSH 在远端主机运行工具调用。`openssh`（`ssh`、`ssh-keygen`）现已加入 `dsh` 运行时 `PATH`。
+- `bundles.office-frame-forwarding-bundle`：实验性原生 Office 只读预览（默认关闭，仅在 Desktop 中渲染）。
+- `bundles.read-aloud-bundle`：实验性语音朗读，使用 DeepSeek 云端语音合成朗读助手回复。
+- `bundles.session-auto-resume`：实验性会话续跑，在 Host 重启后恢复被中断的会话。
+
+### 已移除的行、包与会话导出变更
+
+- 上游移除了 `cordis-inspect-providers`、`tool-executor-native`、
+  `tool-executor-ptc` 和 `tool-office` 行，并将
+  `@deepseek-ai/dsh-tool-executor-native`、
+  `@deepseek-ai/dsh-tool-executor-ptc`、`@deepseek-ai/dsh-tool-office` 替换为
+  `@deepseek-ai/dsh-tool-registry-native`、
+  `@deepseek-ai/dsh-tool-registry-ptc` 与 `@deepseek-ai/dsh-tool-document`（Office
+  工具改名为 `document_*`）。针对已移除行的自定义 profile patch 需相应更新或删除。
+- `@deepseek-ai/dsh-session` 将 `Session`、`SessionStore`、
+  `appendPluginRecord` 和 `foldSurface` 拆分至
+  `@deepseek-ai/dsh-session-store`（`Session.create` 改为基于
+  `@deepseek-ai/dsh-session-data` 的 `Session.fromData`），并移除了
+  `@deepseek-ai/dsh-session/surface` 子路径。仓库打包的
+  `bundles.better-sidebar`、`bundles.cpa` 与 `bundles.tui` 已附带兼容补丁；
+  自定义或外部插件可能需要适配。
+- Web 与桌面客户端升级至 React 19；Linux 平台 Office 渲染改用原生
+  `@deepseek-ai/libreoffice-kit` 二进制替代 WASM。
+
 ## `0.2.3-alpha.2`
 
 升级前请阅读[上游发行说明](https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.2.3-alpha.2)。

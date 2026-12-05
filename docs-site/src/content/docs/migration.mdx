@@ -127,6 +127,49 @@ For cross-session memory, select `bundles.mneme` or `bundles.mnemon`. Data these
 bundles wrote under the data directory is not deleted by removing them; back up
 `$DSH_HOME` or the configured data directory before switching.
 
+## `0.2.3-alpha.4`
+
+Before upgrading, read the upstream release notes for
+[`0.2.3-alpha.3`](https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.2.3-alpha.3)
+and
+[`0.2.3-alpha.4`](https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.2.3-alpha.4).
+
+### New optional bundles
+
+Five official optional bundles are added (all require a `web` composition):
+
+- `bundles.client-ui-connectors`: adds a Connectors tab on the Plugins page
+  for official connectors and custom MCP servers.
+- `bundles.client-ui-environment`: experimental execution environment selector
+  supporting remote SSH hosts. `openssh` (`ssh`, `ssh-keygen`) is now included
+  in `dsh`'s runtime `PATH`.
+- `bundles.office-frame-forwarding-bundle`: experimental native read-only
+  Office preview (disabled by default; renders only in Desktop).
+- `bundles.read-aloud-bundle`: experimental read-aloud of assistant replies
+  with DeepSeek cloud text-to-speech.
+- `bundles.session-auto-resume`: experimental auto-resume for sessions
+  interrupted by a Host restart.
+
+### Removed rows, packages, and session exports
+
+- Upstream removed the `cordis-inspect-providers`, `tool-executor-native`,
+  `tool-executor-ptc`, and `tool-office` rows, replacing
+  `@deepseek-ai/dsh-tool-executor-native`,
+  `@deepseek-ai/dsh-tool-executor-ptc`, and `@deepseek-ai/dsh-tool-office` with
+  `@deepseek-ai/dsh-tool-registry-native`,
+  `@deepseek-ai/dsh-tool-registry-ptc`, and `@deepseek-ai/dsh-tool-document`
+  (Office tools are now named `document_*`). Update or remove custom profile
+  patches targeting the removed rows.
+- `@deepseek-ai/dsh-session` moved `Session`, `SessionStore`,
+  `appendPluginRecord`, and `foldSurface` into
+  `@deepseek-ai/dsh-session-store` (replacing `Session.create` with
+  `Session.fromData` over `@deepseek-ai/dsh-session-data`) and removed the
+  `@deepseek-ai/dsh-session/surface` subpath. `bundles.better-sidebar`,
+  `bundles.cpa`, and `bundles.tui` carry Nix compatibility patches for this
+  split; custom or external plugins may require updates.
+- Web and Desktop clients upgraded to React 19, and Linux Office rendering now
+  uses native `@deepseek-ai/libreoffice-kit` binaries instead of WASM.
+
 ## `0.2.3-alpha.2`
 
 Before upgrading, read the [upstream release notes](https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.2.3-alpha.2).
