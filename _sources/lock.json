@@ -398,19 +398,19 @@
     },
     "dsh-desktop-unofficial": {
       "pname": "dsh-desktop-shell",
-      "version": "2.0.24-next-unstable-2026-12-02",
-      "rawVersion": "fd90657720d1e66584a14192edb840f22523cc3a",
-      "date": "2026-12-02",
+      "version": "2.0.24-next-unstable-2026-12-04",
+      "rawVersion": "94054e281e99767111961ed0bd67ce02b94ad5e0",
+      "date": "2026-12-04",
       "src": {
         "fetcher": "github",
         "owner": "anywhere-labs",
         "repo": "deepseek-harness-desktop",
-        "rev": "fd90657720d1e66584a14192edb840f22523cc3a",
-        "hash": "sha256-pDo96qTpzxAGvpsPle4nTe4yQsdps1j6Vjf0j9VMIAs="
+        "rev": "94054e281e99767111961ed0bd67ce02b94ad5e0",
+        "hash": "sha256-7FIDqD/l2DraZl4MCWwrhQ1qHH1MlU7q32zVfk3rRZU="
       },
       "derived": {
         "yarnDepsHash": {
-          "hash": "sha256-owCCfsNOEcNWQUg7U99T2DYaAnOIFuDeeI4bkJHOaLY="
+          "hash": "sha256-pLsuYtFFPDG1+9W9QgseUeUfCZssT2eOM8osHXud/3g="
         }
       },
       "artifacts": {
