@@ -47,14 +47,12 @@ nix run github:moraxyc/deepseek-harness.nix#presets.tui
 - `dsh-desktop`：`dsh-desktop-official` 的别名
 - `dsh-desktop-official`：由上游 workspace 发布版构建的桌面应用，支持 Linux 和
   Darwin
-- `dsh-desktop-unofficial`：由 anywhere-labs/deepseek-harness-desktop 构建的第三方
-  桌面应用，支持 Linux 和 Darwin
 - `dsh-runtime`：CLI 与桌面共用的安装
 - `dsh-workspace`：构建后的 workspace 产物
 - `bundles.*` / `presets.*`：bundle 和 preset，完整目录见
   [Bundles 和预设](https://moraxyc.github.io/deepseek-harness.nix/zh/catalog/)
 
-桌面变体的来源和平台支持见
+桌面应用的打包与配置说明见
 [高级用法](https://moraxyc.github.io/deepseek-harness.nix/zh/advanced-usage/)。
 
 也可以把仓库加入使用方 flake 的 inputs，再使用

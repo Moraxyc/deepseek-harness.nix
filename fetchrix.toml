@@ -204,20 +204,6 @@ strategy = "fod"
 attr = ".#fetchrixPackages.\"bundles.web-ui\""
 select = "pnpmDeps"
 
-[packages."dsh-desktop-unofficial"]
-pname = "dsh-desktop-shell"
-version = { source = "git", url = "https://github.com/anywhere-labs/deepseek-harness-desktop.git", unstable = { stable = { source = "github-tag", repo = "anywhere-labs/deepseek-harness-desktop", strip_prefix = "v", filter = "^v?[0-9]+\\.[0-9]+\\.[0-9]+.*$" } } }
-fetch = { type = "github", repo = "anywhere-labs/deepseek-harness-desktop", rev = "{version}" }
-
-[packages."dsh-desktop-unofficial".prepare]
-steps = [{ type = "hook", run = ["scripts/nix-run", "fetchrix-prepare-dsh-desktop-unofficial"], inputs = ["scripts/default.nix", "pkgs/dsh-desktop-unofficial/drop-file-entries.awk"] }]
-artifacts."missing-hashes.json" = { type = "file", path = ".fetchrix/missing-hashes.json" }
-
-[packages."dsh-desktop-unofficial".derive.yarnDepsHash]
-strategy = "fod"
-attr = ".#fetchrixPackages.\"dsh-desktop-unofficial\""
-select = "shell.offlineCache"
-
 [packages."dsh-workspace"]
 pname = "dsh-workspace"
 version = { source = "github-tag", repo = "deepseek-ai/deepseek-harness", strip_prefix = "dsh-v", filter = "^dsh-v[0-9]+\\.[0-9]+\\.[0-9]+.*$" }

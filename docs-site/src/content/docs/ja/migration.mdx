@@ -14,15 +14,16 @@ description: リポジトリのパッケージ削除と上流 DeepSeek Harness �
   移行ではデータがその場で書き換えられます。
 - 対象の上流バージョンを確認し、初回起動前に以下の該当する項目を読んでください。
 
-## デフォルトのデスクトップアプリケーション
+## `dsh-desktop-unofficial` の削除
 
-`dsh-desktop` が起動するアプリケーションを `dsh-desktop-unofficial` から
-`dsh-desktop-official` に変更しました。サードパーティ版を使い続けるには、
-`dsh-desktop-unofficial` を選択してください。overlay の利用者は
-`pkgs.dsh.dsh-desktop` を `pkgs.dsh.dsh-desktop-unofficial` に変更してください。
-NixOS と Home Manager のモジュールのデフォルト値は変わりません。
+`dsh-desktop-unofficial`（[`anywhere-labs/deepseek-harness-desktop`](https://github.com/anywhere-labs/deepseek-harness-desktop)
+から構築）はこのリポジトリから削除されました。代わりに `dsh-desktop`
+（`dsh-desktop-official` のエイリアス）を使用し、設定内の
+`pkgs.dsh.dsh-desktop-unofficial` または `.#dsh-desktop-unofficial` を
+`dsh-desktop` に置き換えてください。
 
-アプリケーション間の設定、セッション、ログイン状態の互換性は未検証です。
+アプリケーション間の設定、セッション、ログイン状態の互換性は未検証です。切り替える前に
+データディレクトリをバックアップしてください。
 
 ## TUI `0.20.1`
 

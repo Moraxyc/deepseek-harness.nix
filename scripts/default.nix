@@ -66,18 +66,4 @@ rec {
     text = builtins.readFile ../pkgs/dsh-workspace/fetchrix-prepare.sh;
   };
 
-  fetchrix-prepare-dsh-desktop-unofficial = tool {
-    name = "fetchrix-prepare-dsh-desktop-unofficial";
-    description = "Fetchrix prepare hook for dsh-desktop-unofficial";
-    runtimeInputs = with pkgs; [
-      coreutils
-      gawk
-      yarn-berry_4.yarn-berry-fetcher
-    ];
-    text = ''
-      mkdir -p .fetchrix
-      awk -f ${../pkgs/dsh-desktop-unofficial/drop-file-entries.awk} yarn.lock > .fetchrix/yarn.lock
-      yarn-berry-fetcher missing-hashes .fetchrix/yarn.lock > .fetchrix/missing-hashes.json
-    '';
-  };
 }

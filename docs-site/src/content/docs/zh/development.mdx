@@ -27,7 +27,7 @@ nix run .#dsh-desktop-official
 ```
 
 `packages` 提供 `dsh`、`dsh-desktop`、`dsh-desktop-official`、
-`dsh-desktop-unofficial`、`dsh-runtime`、`dsh-workspace`。
+`dsh-runtime`、`dsh-workspace`。
 `bundles.*` 和 `presets.*` 通过 `legacyPackages` 暴露，因此
 `nix build .#bundles.tui` 和 `nix run .#presets.tui` 这类引用同样可用。
 `bundleCompositions.*` 也通过 `legacyPackages` 暴露，内容是带一个只选用单个 bundle 的

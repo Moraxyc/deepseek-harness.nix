@@ -47,15 +47,13 @@ nix run github:moraxyc/deepseek-harness.nix#presets.tui
 - `dsh-desktop`: `dsh-desktop-official` のエイリアス
 - `dsh-desktop-official`: アップストリームワークスペースのリリースから構築した
   デスクトップアプリケーション。Linux と Darwin に対応
-- `dsh-desktop-unofficial`: anywhere-labs/deepseek-harness-desktop から構築した
-  デスクトップアプリケーション。Linux と Darwin に対応
 - `dsh-runtime`: CLI とデスクトップが共有するインストール
 - `dsh-workspace`: ビルド済みのワークスペース成果物
 - `bundles.*` / `presets.*`: バンドルとプリセット。完全なカタログは
   [バンドルとプリセット](https://moraxyc.github.io/deepseek-harness.nix/ja/catalog/)
   を参照
 
-各バリアントのソースと対応プラットフォームについては、
+デスクトップパッケージと対応プラットフォームについては、
 [高度な使い方](https://moraxyc.github.io/deepseek-harness.nix/ja/advanced-usage/)
 を参照してください。
 

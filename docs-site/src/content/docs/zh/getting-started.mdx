@@ -31,21 +31,19 @@ nix run github:moraxyc/deepseek-harness.nix#presets.tui
 
 主要输出如下：
 
-| 输出                     | 用途                    |
-| ------------------------ | ----------------------- |
-| `dsh`                    | CLI 包                  |
-| `dsh-desktop`            | 桌面应用                |
-| `dsh-desktop-official`   | 上游发布版桌面应用      |
-| `dsh-desktop-unofficial` | 第三方桌面应用          |
-| `dsh-runtime`            | CLI 与桌面共用的安装    |
-| `dsh-workspace`          | 构建后的 workspace 产物 |
-| `bundles.*`              | 插件式扩展              |
-| `presets.*`              | 开箱即用的 bundle 组合  |
+| 输出                   | 用途                    |
+| ---------------------- | ----------------------- |
+| `dsh`                  | CLI 包                  |
+| `dsh-desktop`          | 桌面应用                |
+| `dsh-desktop-official` | 上游发布版桌面应用      |
+| `dsh-runtime`          | CLI 与桌面共用的安装    |
+| `dsh-workspace`        | 构建后的 workspace 产物 |
+| `bundles.*`            | 插件式扩展              |
+| `presets.*`            | 开箱即用的 bundle 组合  |
 
 完整列表见 [Bundles 和预设](../catalog/)目录。
 
-`dsh-desktop` 是 `dsh-desktop-official` 的别名。`dsh-desktop-unofficial` 继续受支持，
-可显式选择。变体来源和支持平台见[高级用法](../advanced-usage/)。
+`dsh-desktop` 是 `dsh-desktop-official` 的别名。桌面包说明和支持平台见[高级用法](../advanced-usage/)。
 
 ## 加入其他 Flake
 

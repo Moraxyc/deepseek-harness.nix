@@ -11,7 +11,6 @@
           dsh
           dsh-desktop
           dsh-desktop-official
-          dsh-desktop-unofficial
           dsh-runtime
           dsh-workspace
           ;

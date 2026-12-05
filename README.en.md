@@ -47,15 +47,13 @@ Main outputs:
 - `dsh-desktop`: alias for `dsh-desktop-official`
 - `dsh-desktop-official`: desktop application from the upstream workspace
   release; Linux and Darwin
-- `dsh-desktop-unofficial`: desktop application from
-  anywhere-labs/deepseek-harness-desktop; Linux and Darwin
 - `dsh-runtime`: installation shared by the CLI and desktop
 - `dsh-workspace`: built workspace artifacts
 - `bundles.*` / `presets.*`: bundles and presets; see
   [Bundles and Presets](https://moraxyc.github.io/deepseek-harness.nix/catalog/)
   for the full catalog
 
-Variant sources and supported platforms are documented
+Desktop packaging and supported platforms are documented
 in [Advanced Usage](https://moraxyc.github.io/deepseek-harness.nix/advanced-usage/).
 
 The flake can also be added to another flake's inputs, then use the modules

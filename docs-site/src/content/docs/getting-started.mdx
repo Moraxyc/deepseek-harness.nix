@@ -31,22 +31,20 @@ nix run github:moraxyc/deepseek-harness.nix#presets.tui
 
 The main outputs are:
 
-| Output                   | Purpose                                        |
-| ------------------------ | ---------------------------------------------- |
-| `dsh`                    | CLI package                                    |
-| `dsh-desktop`            | Desktop application                            |
-| `dsh-desktop-official`   | Desktop application from the upstream release  |
-| `dsh-desktop-unofficial` | Desktop application from a third-party project |
-| `dsh-runtime`            | Installation shared by the CLI and desktop     |
-| `dsh-workspace`          | Built workspace artifacts                      |
-| `bundles.*`              | Plugin-style extensions                        |
-| `presets.*`              | Ready-to-use bundle combinations               |
+| Output                 | Purpose                                       |
+| ---------------------- | --------------------------------------------- |
+| `dsh`                  | CLI package                                   |
+| `dsh-desktop`          | Desktop application                           |
+| `dsh-desktop-official` | Desktop application from the upstream release |
+| `dsh-runtime`          | Installation shared by the CLI and desktop    |
+| `dsh-workspace`        | Built workspace artifacts                     |
+| `bundles.*`            | Plugin-style extensions                       |
+| `presets.*`            | Ready-to-use bundle combinations              |
 
 See the [Bundles and Presets](../catalog/) catalog for the complete list.
 
 `dsh-desktop` is an alias for `dsh-desktop-official`.
-`dsh-desktop-unofficial` remains supported as an explicit choice.
-See [Advanced Usage](../advanced-usage/) for the variant sources and the
+See [Advanced Usage](../advanced-usage/) for desktop packaging details and
 supported platforms.
 
 ## Add It to Another Flake

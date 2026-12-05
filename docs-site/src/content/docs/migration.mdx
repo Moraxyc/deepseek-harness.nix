@@ -15,16 +15,16 @@ existing data.
 - Check the target upstream version and read its entry below before the first
   launch.
 
-## Desktop Default
+## Removed `dsh-desktop-unofficial`
 
-`dsh-desktop` now launches `dsh-desktop-official` instead of
-`dsh-desktop-unofficial`. To keep using the third-party application, select
-`dsh-desktop-unofficial`. Overlay users should replace `pkgs.dsh.dsh-desktop`
-with `pkgs.dsh.dsh-desktop-unofficial`. The NixOS and Home Manager module
-defaults are unchanged.
+`dsh-desktop-unofficial` (built from
+[`anywhere-labs/deepseek-harness-desktop`](https://github.com/anywhere-labs/deepseek-harness-desktop))
+has been removed from this repository. Use `dsh-desktop` (alias for
+`dsh-desktop-official`) instead, and replace any `pkgs.dsh.dsh-desktop-unofficial`
+or `.#dsh-desktop-unofficial` references with `dsh-desktop`.
 
 Compatibility of configuration, sessions, and login state between the
-applications has not been verified.
+applications has not been verified. Back up your data directory before switching.
 
 ## TUI `0.20.1`
 

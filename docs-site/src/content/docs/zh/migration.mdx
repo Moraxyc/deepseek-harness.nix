@@ -12,14 +12,15 @@ description: 仓库包移除与上游 DeepSeek Harness 变更的迁移说明。
 - 如果可能需要回滚，请使用独立的数据目录测试。部分迁移会原地改写数据。
 - 确认目标上游版本，并在首次启动前阅读对应条目。
 
-## 默认桌面应用
+## 移除 `dsh-desktop-unofficial`
 
-`dsh-desktop` 现由启动 `dsh-desktop-unofficial` 改为启动 `dsh-desktop-official`。
-如需继续使用第三方应用，请选择 `dsh-desktop-unofficial`。overlay 用户应将
-`pkgs.dsh.dsh-desktop` 改为 `pkgs.dsh.dsh-desktop-unofficial`。
-NixOS 和 Home Manager 模块的默认值不变。
+本仓库已移除 `dsh-desktop-unofficial`（由
+[`anywhere-labs/deepseek-harness-desktop`](https://github.com/anywhere-labs/deepseek-harness-desktop)
+构建）。请改用 `dsh-desktop`（`dsh-desktop-official` 的别名），并将配置中的
+`pkgs.dsh.dsh-desktop-unofficial` 或 `.#dsh-desktop-unofficial` 替换为
+`dsh-desktop`。
 
-两个应用之间的配置、会话和登录状态兼容性尚未验证。
+两个应用之间的配置、会话和登录状态兼容性尚未验证。切换前请备份数据目录。
 
 ## TUI `0.20.1`
 

@@ -522,23 +522,18 @@ preset 的默认 profile。
 
 ## 桌面包
 
-仓库打包了两个桌面应用：
-
-- `dsh-desktop-official`：由 `dsh-workspace` 发布版中的桌面应用构建，
-  支持 Linux 和 Darwin。
-- `dsh-desktop-unofficial`：由
-  [`anywhere-labs/deepseek-harness-desktop`](https://github.com/anywhere-labs/deepseek-harness-desktop)
-  构建，支持 Linux 和 Darwin。
+`dsh-desktop`（`dsh-desktop-official` 的别名）由当前固定的 `dsh-workspace`
+发布版中的桌面应用构建，支持 Linux 和 Darwin。
 
 ```sh
-nix build .#dsh-desktop-official
-nix run .#dsh-desktop-official
+nix build .#dsh-desktop
+nix run .#dsh-desktop
 ```
 
 Darwin 下应用安装为 `Applications/DeepSeek Harness.app`，启动入口是
 `bin/dsh-desktop`。
 
-两个变体都运行共享的 `pkgs.dsh.dsh-runtime` 安装。官方桌面额外的 bundle 通过
+它运行共享的 `pkgs.dsh.dsh-runtime` 安装。额外的 bundle 通过
 `programs.dsh.desktop.profile` 选择的 profile 加入。
 
 ## Overlay

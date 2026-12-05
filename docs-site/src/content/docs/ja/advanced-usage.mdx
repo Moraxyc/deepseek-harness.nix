@@ -556,25 +556,20 @@ unfree です。`subagent-claude-code` を選択する利用者は、そのパ�
 
 ## デスクトップパッケージ
 
-2 つのデスクトップアプリケーションがパッケージ化されています。
-
-- `dsh-desktop-official`: ピン留めされた `dsh-workspace` リリースのデスクトップ
-  アプリケーションからビルドされます。Linux と Darwin に対応。
-- `dsh-desktop-unofficial`:
-  [`anywhere-labs/deepseek-harness-desktop`](https://github.com/anywhere-labs/deepseek-harness-desktop)
-  からビルドされます。Linux と Darwin に対応。
+`dsh-desktop`（`dsh-desktop-official` のエイリアス）は、ピン留めされた
+`dsh-workspace` リリースのデスクトップアプリケーションから Linux と Darwin 向けに
+ビルドされます。
 
 ```sh
-nix build .#dsh-desktop-official
-nix run .#dsh-desktop-official
+nix build .#dsh-desktop
+nix run .#dsh-desktop
 ```
 
 Darwin では、アプリケーションは `Applications/DeepSeek Harness.app` にインストールされ、
 `bin/dsh-desktop` がランチャーになります。
 
-どちらのバリアントも共有の `pkgs.dsh.dsh-runtime` インストールを実行します。公式
-デスクトップの追加のバンドルは、`programs.dsh.desktop.profile` で選択したプロファイルから
-読み込まれます。
+共有の `pkgs.dsh.dsh-runtime` インストールを実行します。追加のバンドルは、
+`programs.dsh.desktop.profile` で選択したプロファイルから読み込まれます。
 
 ## オーバーレイ
 

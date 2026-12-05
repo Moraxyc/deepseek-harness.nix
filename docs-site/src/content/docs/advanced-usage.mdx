@@ -551,27 +551,21 @@ Presets expose `override` for package inputs. Use `withAgentPresets` to merge
 preset definitions, `withBundles` to add bundles, and `withProfiles` to replace
 the package's profiles. `withProfiles` also clears the preset's default profile.
 
-## Desktop Packages
+## Desktop Package
 
-Two desktop applications are packaged:
-
-- `dsh-desktop-official`: built from the desktop application in the pinned
-  `dsh-workspace` release. Linux and Darwin.
-- `dsh-desktop-unofficial`: built from
-  [`anywhere-labs/deepseek-harness-desktop`](https://github.com/anywhere-labs/deepseek-harness-desktop).
-  Linux and Darwin.
+`dsh-desktop` (alias for `dsh-desktop-official`) is built from the desktop
+application in the pinned `dsh-workspace` release on Linux and Darwin.
 
 ```sh
-nix build .#dsh-desktop-official
-nix run .#dsh-desktop-official
+nix build .#dsh-desktop
+nix run .#dsh-desktop
 ```
 
 On Darwin the application is installed as
 `Applications/DeepSeek Harness.app`, with `bin/dsh-desktop` as the launcher.
 
-Both variants run the shared `pkgs.dsh.dsh-runtime` installation. Select extra
-bundles for the official desktop through a profile with
-`programs.dsh.desktop.profile`.
+It runs the shared `pkgs.dsh.dsh-runtime` installation. Select extra bundles
+through a profile with `programs.dsh.desktop.profile`.
 
 ## Overlay
 
