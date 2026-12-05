@@ -18,6 +18,15 @@ buildDshBundle.fromPnpmWorkspace (finalAttrs: {
   npmConfigHook = pnpmConfigHook;
   npmBuildScript = "build";
 
+  # dsh 0.2.3-alpha.4 removed @deepseek-ai/dsh-session/surface: isSurfaceEligibleType
+  # moved to the package root and foldSurface moved to @deepseek-ai/dsh-session-store.
+  postBuild = ''
+    substituteInPlace lib/index.js \
+      --replace-fail \
+      'import { foldSurface, isSurfaceEligibleType } from "@deepseek-ai/dsh-session/surface";' \
+      $'import { isSurfaceEligibleType } from "@deepseek-ai/dsh-session";\nimport { foldSurface } from "@deepseek-ai/dsh-session-store";'
+  '';
+
   preDeploy = ''
     jq 'del(.scripts.prepare)' package.json > package.json.tmp
     mv package.json.tmp package.json
