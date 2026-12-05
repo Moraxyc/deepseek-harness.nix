@@ -15,6 +15,7 @@
   nodeModulesPrune,
   nodejs,
   nodejs-slim,
+  openssh,
   pnpmWorkspaceDeploy,
   removeReferencesTo,
   ripgrep,
@@ -143,6 +144,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
       gitMinimal
       glab
       nodejs-slim
+      openssh
       pnpm
       ripgrep
     ]
