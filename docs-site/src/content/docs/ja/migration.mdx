@@ -151,7 +151,7 @@ managed プロファイルで無効にするには、`profiles.<name>.patch` の
   `appendPluginRecord`、`foldSurface` が `@deepseek-ai/dsh-session-store` へ
   分割され（`Session.create` は `@deepseek-ai/dsh-session-data` を使う
   `Session.fromData` に変更）、`@deepseek-ai/dsh-session/surface` サブパスが
-  削除されました。`bundles.better-sidebar`、`bundles.cpa`、`bundles.tui` には
+  削除されました。`bundles.better-sidebar` と `bundles.tui` には
   Nix 側の互換パッチを含めていますが、カスタムや外部プラグインは対応が必要な場合があります。
 - Web および Desktop クライアントが React 19 に更新され、Linux の Office 描画は
   WASM からネイティブの `@deepseek-ai/libreoffice-kit` バイナリに切り替わりました。

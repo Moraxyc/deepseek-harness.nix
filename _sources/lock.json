@@ -155,19 +155,19 @@
     },
     "bundles.cpa": {
       "pname": "dsh-cpa",
-      "version": "0.1.15",
-      "rawVersion": "0.1.15",
-      "date": "2026-11-26",
+      "version": "0.1.16",
+      "rawVersion": "0.1.16",
+      "date": "2026-12-05",
       "src": {
         "fetcher": "github",
         "owner": "Moraxyc",
         "repo": "dsh-cpa",
-        "tag": "v0.1.15",
-        "hash": "sha256-fTnrcgeSn9LAPlAGRRSfqhxGAKbFfUIvw2DK5lZCjPQ="
+        "tag": "v0.1.16",
+        "hash": "sha256-MvE98wSguUH0hYR5iOHhWCClfs5bnLM4DvyAbd//uzY="
       },
       "derived": {
         "npmDepsHash": {
-          "hash": "sha256-Ove/jBJjCLvsfJvQ4ao5fnrT9jGk7fQfZl8+ujKgH6I="
+          "hash": "sha256-HGfsIc9R533TSJ+Ndif07d1JueIK32cR4xddyGHKpGg="
         }
       },
       "fingerprint": "sha256-WdmuojLkvUws8c/BAnCU3UvFvlZ5L6/5+ILWB0N5UnQ="
