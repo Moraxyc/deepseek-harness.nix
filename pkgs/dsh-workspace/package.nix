@@ -118,7 +118,6 @@ buildNpmPackage (finalAttrs: {
 
   # node-pty's postinstall can't run before deploy assembles the composition.
   preInstall = ''
-    pnpm exec tsx scripts/stage-dsh-docs.ts
     pnpm config set --location=project inject-workspace-packages true
     yq -i 'del(.scripts.postinstall)' packages/subprocess/subprocess-local/package.json
   '';

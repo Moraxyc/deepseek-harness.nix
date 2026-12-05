@@ -40,6 +40,9 @@ test("follows workspace dependencies to their peers", (t) => {
     ...roots,
     "packages/core/core": {
       name: "@deepseek-ai/core",
+      dependencies: {
+        "@deepseek-ai/cordis-plugin-im-core": "workspace:~",
+      },
       peerDependencies: {
         "@deepseek-ai/schema": "workspace:~",
         react: "^18.0.0",
@@ -47,6 +50,7 @@ test("follows workspace dependencies to their peers", (t) => {
       peerDependenciesMeta: { react: { optional: true } },
     },
     "vendor/schema": { name: "@deepseek-ai/schema" },
+    "vendor/im/core": { name: "@deepseek-ai/cordis-plugin-im-core" },
     "packages/core/unused": { name: "@deepseek-ai/unused" },
   });
   const { packageJson, importer } = runtimeImporter({
@@ -56,12 +60,20 @@ test("follows workspace dependencies to their peers", (t) => {
   });
 
   assert.deepEqual(packageJson.dependencies, {
+    "@deepseek-ai/cordis-plugin-im-core": "workspace:~",
     "@deepseek-ai/core": "workspace:*",
     "@deepseek-ai/dsh": "workspace:*",
     "@deepseek-ai/dsh-desktop-host": "workspace:*",
     "@deepseek-ai/schema": "link:../../vendor/schema",
     react: "^18.0.0",
   });
+  assert.deepEqual(
+    importer.dependencies["@deepseek-ai/cordis-plugin-im-core"],
+    {
+      specifier: "workspace:~",
+      version: "link:../../vendor/im/core",
+    },
+  );
   assert.deepEqual(importer.dependencies["@deepseek-ai/core"], {
     specifier: "workspace:*",
     version: "link:../../packages/core/core",

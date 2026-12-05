@@ -1,6 +1,6 @@
 --- a/apps/desktop/src/main.ts
 +++ b/apps/desktop/src/main.ts
-@@ -89,6 +89,15 @@
+@@ -102,6 +102,15 @@
  function quitWithoutConfirmation(): void {
    skipQuitConfirmation = true
    app.quit()
@@ -16,7 +16,7 @@
  }
  const recovery = new DesktopFatalRecovery({
    messages: () => currentDesktopLocale().messages,
-@@ -1335,7 +1344,9 @@
+@@ -1708,7 +1717,9 @@
  
  const ownsDesktopInstance = claimDesktopSingleInstance(app, () => { focusPrimaryWindow() })
  
@@ -29,12 +29,13 @@
    const diagnosticFile = process.env.DSH_DESKTOP_DIAGNOSTIC_FILE
 --- a/apps/desktop/src/host-process.ts
 +++ b/apps/desktop/src/host-process.ts
-@@ -218,6 +218,8 @@
-       this.primaryRuntime ?? '',
-       ...this.packageManager === undefined ? [] : [this.packageManager.pnpm, this.packageManager.nodeBin],
+@@ -264,7 +264,9 @@
+       primaryRuntime ?? '',
+       ...packageManager === undefined ? [] : [packageManager.pnpm, packageManager.nodeBin],
+       ...(frameReceiverPath === undefined ? [] : ['--frame-receiver-path', frameReceiverPath]),
      ], {
 +      // Terminal signals belong to the shell; the Host shuts down through IPC.
 +      detached: process.platform === 'linux',
        cwd: this.projectDir,
-       env: desktopNodeEnvironment(this.node, undefined, this.environment),
+       env: desktopNodeEnvironment(this.node, undefined, environment),
        stdio: ['ignore', 'pipe', 'pipe', 'ipc'],

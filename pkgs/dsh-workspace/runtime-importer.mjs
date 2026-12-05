@@ -44,11 +44,12 @@ const children = (dir) =>
         .map((name) => path.join(dir, name))
     : [];
 
-// Manifests under apps/*, vendor/* and packages/*/*, keyed by package name.
+// Manifests under apps/*, vendor/*, vendor/im/* and packages/*/*, keyed by package name.
 export function readManifests(root) {
   const dirs = [
     ...children(path.join(root, "apps")),
     ...children(path.join(root, "vendor")),
+    ...children(path.join(root, "vendor", "im")),
     ...children(path.join(root, "packages")).flatMap(children),
   ];
   const manifests = {};

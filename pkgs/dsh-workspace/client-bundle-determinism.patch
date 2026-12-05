@@ -1,7 +1,7 @@
 diff --git a/packages/client/tsdown.client.ts b/packages/client/tsdown.client.ts
---- a/packages/client/tsdown.client.ts	2026-11-26 23:40:12.656694458 +0800
-+++ b/packages/client/tsdown.client.ts	2026-11-26 23:40:12.699834196 +0800
-@@ -422,13 +422,13 @@
+--- a/packages/client/tsdown.client.ts
++++ b/packages/client/tsdown.client.ts
+@@ -449,13 +449,13 @@
          // A third-party stylesheet stays a bare import, so the shell's Vite build applies its own processing.
          if (!file.endsWith('.css') || isBareSpecifier(file)) return null
          const resolved = sourceAssetPath(file, importer)
@@ -17,7 +17,7 @@ diff --git a/packages/client/tsdown.client.ts b/packages/client/tsdown.client.ts
        this.addWatchFile(file)
        const references = new Map<string, string>()
        const nonce = randomBytes(8).toString('hex')
-@@ -1066,11 +1066,11 @@
+@@ -1441,11 +1441,11 @@
        resolveId(source: string, importer: string | undefined) {
          if (!source.endsWith('.module.css')) return null
          const abs = resolveStylesheet(source, importer)
@@ -28,10 +28,10 @@ diff --git a/packages/client/tsdown.client.ts b/packages/client/tsdown.client.ts
          if (!virtualId.startsWith(CSS_VIRTUAL_PREFIX)) return null
 -        const fileId = virtualId.slice(CSS_VIRTUAL_PREFIX.length, -CSS_VIRTUAL_SUFFIX.length)
 +        const fileId = resolvePath(REPOSITORY_ROOT, virtualId.slice(CSS_VIRTUAL_PREFIX.length, -CSS_VIRTUAL_SUFFIX.length))
-         // The virtual id otherwise hides the physical stylesheet from Rolldown's watch graph.
-         this.addWatchFile(fileId)
-         const source = await readFile(fileId)
-@@ -1096,11 +1096,11 @@
+         const compiled = await compileStylesheet(this, fileId, true)
+         const classMap: Record<string, string> = {}
+         const exportEntries = Object.entries(compiled.exports ?? {})
+@@ -1461,11 +1461,11 @@
          if (!source.endsWith(`.css${INLINE_CSS_QUERY}`)) return null
          const stylesheet = source.slice(0, -INLINE_CSS_QUERY.length)
          const abs = resolveStylesheet(stylesheet, importer)
@@ -42,10 +42,10 @@ diff --git a/packages/client/tsdown.client.ts b/packages/client/tsdown.client.ts
          if (!virtualId.startsWith(INLINE_CSS_VIRTUAL_PREFIX)) return null
 -        const fileId = virtualId.slice(INLINE_CSS_VIRTUAL_PREFIX.length, -CSS_VIRTUAL_SUFFIX.length)
 +        const fileId = resolvePath(REPOSITORY_ROOT, virtualId.slice(INLINE_CSS_VIRTUAL_PREFIX.length, -CSS_VIRTUAL_SUFFIX.length))
-         this.addWatchFile(fileId)
-         const source = await readFile(fileId)
-         const stylesheetAssets = assets.urlRewrite(this, fileId)
-@@ -1117,11 +1117,11 @@
+         const compiled = await compileStylesheet(this, fileId, false)
+         return `export default ${stylesheetSource(compiled.code, compiled.references)};`
+       },
+@@ -1474,11 +1474,11 @@
        resolveId(source: string, importer: string | undefined) {
          if (!source.endsWith('.css') || source.endsWith('.module.css')) return null
          const abs = resolveStylesheet(source, importer)
@@ -56,10 +56,10 @@ diff --git a/packages/client/tsdown.client.ts b/packages/client/tsdown.client.ts
          if (!virtualId.startsWith(GLOBAL_CSS_VIRTUAL_PREFIX)) return null
 -        const fileId = virtualId.slice(GLOBAL_CSS_VIRTUAL_PREFIX.length, -CSS_VIRTUAL_SUFFIX.length)
 +        const fileId = resolvePath(REPOSITORY_ROOT, virtualId.slice(GLOBAL_CSS_VIRTUAL_PREFIX.length, -CSS_VIRTUAL_SUFFIX.length))
-         this.addWatchFile(fileId)
-         const source = await readFile(fileId)
-         const stylesheetAssets = assets.urlRewrite(this, fileId)
-@@ -1207,7 +1207,7 @@
+         const compiled = await compileStylesheet(this, fileId, false)
+         styles.set(virtualId, compiledClientStyle(id, packageDir, fileId,
+           stylesheetSource(compiled.code, compiled.references, 'context.asset')))
+@@ -1586,7 +1586,7 @@
  function clientInputFile(id: string): string {
    const prefix = [CSS_VIRTUAL_PREFIX, GLOBAL_CSS_VIRTUAL_PREFIX, INLINE_CSS_VIRTUAL_PREFIX]
      .find(prefix => id.startsWith(prefix))
