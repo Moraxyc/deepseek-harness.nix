@@ -17,6 +17,7 @@ buildDshBundle (finalAttrs: {
     # dsh 0.2.2-alpha.2 dropped the list-agents export and moved tool-ralph
     # into an optional bundle.
     ./alpha2-liangshen-delegation.patch
+    ./alpha4-session-store.patch
     ./btw-side-question-settle.patch
     ./verify-source-files.patch
     ./verify-host-contract-node-shebang.patch

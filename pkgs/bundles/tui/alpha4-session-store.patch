@@ -1,0 +1,53 @@
+--- a/src/dsh-adapter/migrate/sessionize.ts
++++ b/src/dsh-adapter/migrate/sessionize.ts
+@@ -56,14 +56,40 @@
+   createUserMessage,
+ } from '@deepseek-ai/dsh-llm'
+ import type { ReasoningBlock, SystemMessage, TextBlock, ToolCallBlock } from '@deepseek-ai/dsh-llm'
++import { createRequire } from 'node:module'
++import * as dshSession from '@deepseek-ai/dsh-session'
+ import {
+   SESSION_FORMAT_VERSION,
+-  Session,
+   SessionId,
++  type Session,
+   type SessionSeq,
+   type SessionEvent,
+   type SessionHeader,
+ } from '@deepseek-ai/dsh-session'
++// dsh 0.2.3-alpha.4 moved Session to @deepseek-ai/dsh-session-store and replaced Session.create with Session.fromData.
++function createDetachedSession(id: SessionId, header: SessionHeader): Session {
++  const legacy = (dshSession as {
++    Session?: { create?: (id: SessionId, seed: undefined, header: SessionHeader) => Session }
++  }).Session
++  if (typeof legacy?.create === 'function') return legacy.create(id, undefined, header)
++  const req = createRequire(import.meta.url)
++  const store = req('@deepseek-ai/dsh-session-store') as {
++    Session: { fromData(data: unknown, options: { mode: 'create' }): Session }
++  }
++  const dataMod = req('@deepseek-ai/dsh-session-data') as {
++    ArraySessionData: new (log: unknown) => unknown
++  }
++  const checkSessionLog = (dshSession as {
++    checkSessionLog?: (id: SessionId, header: SessionHeader, seed: undefined, inherited: undefined, mode: 'create') => unknown
++  }).checkSessionLog
++  if (typeof checkSessionLog !== 'function') {
++    throw new Error('dsh-session does not export Session.create or checkSessionLog')
++  }
++  return store.Session.fromData(
++    new dataMod.ArraySessionData(checkSessionLog(id, header, undefined, undefined, 'create')),
++    { mode: 'create' },
++  )
++}
+ import { userTitleData } from '../compat/sessionLog.js'
+ import { estimateTokens } from '../channel/usage.js'
+ import { normalizeTitle } from './parse/title.js'
+@@ -148,7 +174,7 @@
+     cwd: session.cwd,
+     isSeeded: false,
+   }
+-  const model = Session.create(id, undefined, header)
++  const model = createDetachedSession(id, header)
+   // Collect each append()'s RETURN (a fully enveloped event) instead of the
+   // deprecated snapshotEvents() bulk read — upstream forbids NEW callers of
+   // the latter, and append already returns seq/time-stamped events.
