@@ -32,7 +32,9 @@
         import LocalFileSystem from '@deepseek-ai/dsh-fs-local'
         import LocalSandbox from '@deepseek-ai/dsh-sandbox-local'
         import SandboxPolicyService from '@deepseek-ai/dsh-sandbox-policy'
-        import { Session, SessionId, SESSION_FORMAT_VERSION } from '@deepseek-ai/dsh-session'
+        import { checkSessionLog, SessionId, SESSION_FORMAT_VERSION } from '@deepseek-ai/dsh-session'
+        import { ArraySessionData } from '@deepseek-ai/dsh-session-data'
+        import { Session } from '@deepseek-ai/dsh-session-store'
         import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
         import LocalSubprocessRuntime from '@deepseek-ai/dsh-subprocess-local'
         import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
@@ -66,9 +68,13 @@
           await ctx.plugin(WorkingDirectoryService)
           await ctx.plugin(WorktreeService, { timeoutMs: 10000 })
           const id = SessionId('worktree-check')
-          const session = Session.create(id, [], {
+          const header = {
             version: SESSION_FORMAT_VERSION, id, createdAt: 0, isSeeded: false, cwd: root,
-          })
+          }
+          const session = Session.fromData(
+            new ArraySessionData(checkSessionLog(id, header, undefined, undefined, 'create')),
+            { mode: 'create' },
+          )
           const agent = { ctx, session, inject() {} }
           const policy = structuredClone(ctx.sandboxPolicy.resolve({ session }))
           const created = await ctx.worktrees.create(agent, { name: 'runtime-check' })
@@ -77,7 +83,11 @@
           assert.equal(await readFile(join(created.path, 'tracked.txt'), 'utf8'), 'committed\n')
           assert.equal(await readFile(join(root, 'tracked.txt'), 'utf8'), 'uncommitted\n')
           assert.equal(ctx.workingDirectory.get(session), created.path)
-          assert.deepEqual(ctx.sandboxPolicy.resolve({ session }), { ...policy, workspaceRoot: created.path })
+          assert.deepEqual(ctx.sandboxPolicy.resolve({ session }), {
+            ...policy,
+            workspaceRoot: created.path,
+            additionalWritableRoots: [join(root, '.git')],
+          })
           await assert.rejects(ctx.worktrees.create(agent, { name: 'runtime-check' }), /branch already exists/)
         } finally {
           await ctx.fiber.dispose()
