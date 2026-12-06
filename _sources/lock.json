@@ -379,19 +379,19 @@
     },
     "bundles.web-ui": {
       "pname": "dsh-web-ui",
-      "version": "0.4.22",
-      "rawVersion": "0.4.22",
-      "date": "2026-11-24",
+      "version": "0.4.23",
+      "rawVersion": "0.4.23",
+      "date": "2026-12-06",
       "src": {
         "fetcher": "github",
         "owner": "zhu1090093659",
         "repo": "dsh-web-ui",
-        "tag": "v0.4.22",
-        "hash": "sha256-VZTzQev9ltvK1jGVa2eUQBCUltkdNdPrRM1uOfbCvf0="
+        "tag": "v0.4.23",
+        "hash": "sha256-oJgjwBUsPe4Ns4n7k3tXizDa5k1Cxi6BWTUrfVARkpg="
       },
       "derived": {
         "pnpmDepsHash": {
-          "hash": "sha256-gxRcTtvlpIVN+vnrQe4c5NIu08z1DGknwXISA0GBi/0="
+          "hash": "sha256-EfsMRWu4ytPOFVHugre+s2yUVOUine0nft2sbv22Oec="
         }
       },
       "fingerprint": "sha256-Lleu6UQVGI2CrixI/89j3oRfLLEQODPMppEYzFUyKzw="
