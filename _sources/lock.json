@@ -418,7 +418,7 @@
         "optional-bundles.json": "dsh-workspace/optional-bundles.json",
         "subagent-platforms.json": "dsh-workspace/subagent-platforms.json"
       },
-      "fingerprint": "sha256-6KAT38l9IHc/japt1cMGeiudLDoDa1OgHVhgpUgT3rY="
+      "fingerprint": "sha256-457j12oQsbUsyyP6IujU/m6a+9ds0qiJhToXmBKToQI="
     }
   }
 }
