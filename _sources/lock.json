@@ -264,19 +264,19 @@
     },
     "bundles.subscriptions": {
       "pname": "dsh-plugin-subscriptions",
-      "version": "0.9.15",
-      "rawVersion": "0.9.15",
-      "date": "2026-11-23",
+      "version": "0.9.17",
+      "rawVersion": "0.9.17",
+      "date": "2026-12-03",
       "src": {
         "fetcher": "github",
         "owner": "V1ki",
         "repo": "dsh-plugin-subscriptions",
-        "tag": "v0.9.15",
-        "hash": "sha256-UQ+W53nxWhwRHLdVTUpPsYN3dkL+LIZ0um14dMCU96Q="
+        "tag": "v0.9.17",
+        "hash": "sha256-g2G6hpIax9pLMJrOO0XfK0kqq4jMK9AyRSLLwzrVCrQ="
       },
       "derived": {
         "pnpmDepsHash": {
-          "hash": "sha256-Xk+U+AB/IEPHRPKn4Q//JQ+JrUJHIB3R4Z/iAhn7Qr8="
+          "hash": "sha256-BQH0Swxmz1ESAj2iXieXqxEwalJutqIDwYwlb/Q0FpQ="
         }
       },
       "fingerprint": "sha256-xKYLQqqdPlsgOLjIM70OWP5pnqCmvNS4T3JEg6DowTw="
