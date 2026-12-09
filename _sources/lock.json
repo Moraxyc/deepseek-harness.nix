@@ -41,15 +41,15 @@
     },
     "bundles.agent-teams": {
       "pname": "dsh-agent-teams",
-      "version": "0.1.32",
-      "rawVersion": "0.1.32",
-      "date": "2026-12-01",
+      "version": "0.1.33",
+      "rawVersion": "0.1.33",
+      "date": "2026-12-09",
       "src": {
         "fetcher": "github",
         "owner": "NanmiCoder",
         "repo": "dsh-agent-teams",
-        "tag": "v0.1.32",
-        "hash": "sha256-74It/m2L4Ia+PZklOoCR9miMtZbznPtST10Lzj3S8/Y="
+        "tag": "v0.1.33",
+        "hash": "sha256-6pOoSF8kdLAk9PQlcSma+NDDB8DBYam9qqGriISL0wc="
       },
       "derived": {
         "pnpmDepsHash": {
