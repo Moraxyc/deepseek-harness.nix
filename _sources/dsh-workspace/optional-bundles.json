@@ -8,12 +8,12 @@
     "requiresWeb": true,
     "platforms": []
   },
-  "@deepseek-ai/dsh-client-ui-environment": {
-    "attr": "client-ui-environment",
-    "pname": "dsh-client-ui-environment",
-    "description": "Add a New Session option that runs the Session's tool calls in a registered execution environment, in a chosen directory.",
-    "descriptionZh": "新增一个新建会话选项，让会话的工具调用在选定目录里、一台已注册的执行环境上运行。",
-    "descriptionJa": "新しいセッションにオプションを追加します。セッションのツール呼び出しは、登録済みの実行環境の、選択したディレクトリで実行されます。",
+  "@deepseek-ai/dsh-client-ui-exec-host": {
+    "attr": "client-ui-exec-host",
+    "pname": "dsh-client-ui-exec-host",
+    "description": "Add a New Session option that runs the Session's tool calls on a registered execution host, in a chosen directory.",
+    "descriptionZh": "新增一个新建会话选项，让会话的工具调用在选定目录里、一台已注册的执行主机上运行。",
+    "descriptionJa": "新しいセッションにオプションを追加します。セッションのツール呼び出しは、登録済みの実行ホストの、選択したディレクトリで実行されます。",
     "requiresWeb": true,
     "platforms": []
   },
@@ -36,15 +36,6 @@
     "descriptionZh": "通过 cua-mcp profile 向 Codex、Claude Code 等 MCP 客户端提供自动电脑操作能力：cua_run_code 对桌面应用运行持久程序，cua_reset 清空程序环境。",
     "descriptionJa": "cua-mcp プロファイルから Codex、Claude Code などの MCP クライアントに Computer Use を提供します。cua_run_code はデスクトップアプリに対して永続的なプログラムを実行し、cua_reset はそれをクリアします。",
     "requiresWeb": false,
-    "platforms": []
-  },
-  "@deepseek-ai/dsh-deepseek-chat-import": {
-    "attr": "deepseek-chat-import",
-    "pname": "dsh-deepseek-chat-import",
-    "description": "Upload a chat export ZIP from the DeepSeek website with the button next to New session; each conversation becomes a session in the workspace you choose.",
-    "descriptionZh": "点击“新建会话”旁的按钮上传 DeepSeek 官网导出的 ZIP 文件，每段对话都会成为所选工作区中的一个会话。",
-    "descriptionJa": "「新規セッション」の横にあるボタンから DeepSeek ウェブサイトのチャットエクスポート ZIP をアップロードすると、各会話が選択したワークスペースのセッションになります。",
-    "requiresWeb": true,
     "platforms": []
   },
   "@deepseek-ai/dsh-experimental-auto-review": {
@@ -86,9 +77,9 @@
   "@deepseek-ai/dsh-experimental-inspector-profile": {
     "attr": "experimental-inspector-profile",
     "pname": "dsh-experimental-inspector-profile",
-    "description": "For troubleshooting: view what DSH recorded for a session in Session log, inspect per-turn and per-step statistics in the Statistics tab, and debug the DSH backend in Chrome DevTools.",
-    "descriptionZh": "用于排查问题：在「会话数据诊断」中查看 DSH 为会话记录的内容，在「统计」页签查看每轮/每步的上下文、耗时、缓存和工具成本，并在 Chrome DevTools 中调试 DSH 后端。",
-    "descriptionJa": "トラブルシューティング用です。「セッションログ」で DSH がセッションについて記録した内容を確認し、「統計」タブでターン/ステップごとのコンテキスト、時間、キャッシュ、ツールコストを確認し、Chrome DevTools で DSH バックエンドをデバッグできます。",
+    "description": "For troubleshooting: view what DSH recorded for a session in Session log, inspect per-turn and per-step statistics in the Statistics tab, browse the live Slot tree in the Slots tab, and debug the DSH backend in Chrome DevTools.",
+    "descriptionZh": "用于排查问题：在「会话数据诊断」中查看 DSH 为会话记录的内容，在「统计」页签查看每轮/每步的上下文、耗时、缓存和工具成本，在「插槽」页签浏览实时 Slot 树，并在 Chrome DevTools 中调试 DSH 后端。",
+    "descriptionJa": "トラブルシューティング用です。「セッションログ」で DSH がセッションについて記録した内容を確認し、「統計」タブでターン/ステップごとのコンテキスト、時間、キャッシュ、ツールコストを確認し、「スロット」タブでライブ Slot ツリーを閲覧し、Chrome DevTools で DSH バックエンドをデバッグできます。",
     "requiresWeb": true,
     "platforms": []
   },

@@ -398,19 +398,19 @@
     },
     "dsh-workspace": {
       "pname": "dsh-workspace",
-      "version": "0.2.3-alpha.4",
-      "rawVersion": "0.2.3-alpha.4",
-      "date": "2026-12-05",
+      "version": "0.3.0-alpha.1",
+      "rawVersion": "0.3.0-alpha.1",
+      "date": "2026-12-11",
       "src": {
         "fetcher": "github",
         "owner": "deepseek-ai",
         "repo": "deepseek-harness",
-        "tag": "dsh-v0.2.3-alpha.4",
-        "hash": "sha256-jg4NGpc3MJT919GAw75h5g9BPLPAgf2VxPPyLK330tg="
+        "tag": "dsh-v0.3.0-alpha.1",
+        "hash": "sha256-vuviwCd0iCV/vj0y4ZZ0Rm2yfRy9kJBCrc3skBuStcg="
       },
       "derived": {
         "pnpmDepsHash": {
-          "hash": "sha256-jjLnXfSNWVmZRPiDV0/vyzFk+yDMg6XBz7G64ERY/uE="
+          "hash": "sha256-oevol6kvPwPsUuzVAzCaDhCf92OFB+hgJVa/0a/0GBg="
         }
       },
       "artifacts": {
