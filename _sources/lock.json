@@ -360,15 +360,15 @@
     },
     "bundles.visualize": {
       "pname": "dsh-visualize",
-      "version": "0.1.10",
-      "rawVersion": "0.1.10",
-      "date": "2026-11-15",
+      "version": "0.1.11",
+      "rawVersion": "0.1.11",
+      "date": "2026-12-11",
       "src": {
         "fetcher": "github",
         "owner": "Nagi-ovo",
         "repo": "dsh-visualize",
-        "tag": "v0.1.10",
-        "hash": "sha256-bu1COfQkcqNZGj6XTpPBTDorN9lbm3VcogTHo4DPnNA="
+        "tag": "v0.1.11",
+        "hash": "sha256-Z3pUXAvhIayjegzxWjfYdmqWoNqgSQaiT3t+LqP/db0="
       },
       "derived": {
         "pnpmDepsHash": {
