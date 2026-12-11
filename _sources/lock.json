@@ -22,15 +22,15 @@
     },
     "bundles.ads": {
       "pname": "dsh-ads",
-      "version": "0.1.6-unstable-2026-11-15",
-      "rawVersion": "b201f76e3b4e6648f853079f97371ef77a52f9dd",
-      "date": "2026-11-15",
+      "version": "0.1.7-unstable-2026-12-11",
+      "rawVersion": "67ad06c0fc51a40a86f56088eb94dd7d49d2929c",
+      "date": "2026-12-11",
       "src": {
         "fetcher": "github",
         "owner": "Nagi-ovo",
         "repo": "dsh-ads",
-        "rev": "b201f76e3b4e6648f853079f97371ef77a52f9dd",
-        "hash": "sha256-P1Wh38ElJD5nYT/LnBW4/HxPxSHarotMWm117h6AegM="
+        "rev": "67ad06c0fc51a40a86f56088eb94dd7d49d2929c",
+        "hash": "sha256-9pquSe6vQHsl9cuoru5GKigWEW51lD3XiMAraa8dRlc="
       },
       "derived": {
         "pnpmDepsHash": {
