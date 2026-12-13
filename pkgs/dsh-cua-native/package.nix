@@ -2,6 +2,7 @@
   lib,
   apple-sdk,
   dsh-workspace,
+  fetchurl,
   python3,
   removeReferencesTo,
   rcodesign,
@@ -12,6 +13,19 @@
 
 let
   platformKey = with stdenv.hostPlatform.node; "${platform}-${arch}";
+  # Pinned by @deepseek-ai/dsh-app-cast's devDependencies in the workspace.
+  libreofficeKitVersion = "0.2.5";
+  libreofficeKit = fetchurl {
+    url = "https://registry.npmjs.org/@deepseek-ai/libreoffice-kit/-/libreoffice-kit-${libreofficeKitVersion}.tgz";
+    hash = "sha256-urSzWqW6DAANYoywutziHCkulx5O+emtLQC6EztjPks=";
+  };
+  swiftTargetArch =
+    if stdenv.hostPlatform.isAarch64 then
+      "arm64"
+    else if stdenv.hostPlatform.isx86_64 then
+      "x86_64"
+    else
+      throw "dsh-cua-native: unsupported darwin arch ${stdenv.hostPlatform.cpu.arch}";
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "dsh-cua-native";
@@ -26,6 +40,17 @@ stdenv.mkDerivation (finalAttrs: {
   dontConfigure = true;
   # Fixup rewrites Mach-O files and would invalidate the signature applied in installPhase.
   dontFixup = true;
+
+  # The app-cast companion is compiled here instead of through its
+  # build.mjs, which shells out to xcrun and codesign.
+  prePatch = ''
+    expectedKit=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["devDependencies"]["@deepseek-ai/libreoffice-kit"])' \
+      "$src/packages/experimental/app-cast/package.json")
+    test "$expectedKit" = "${libreofficeKitVersion}" || {
+      printf 'dsh-cua-native: libreoffice-kit pin %s != app-cast %s\n' "${libreofficeKitVersion}" "$expectedKit" >&2
+      exit 1
+    }
+  '';
 
   patches = [
     (replaceVars ./nix-signing.patch {
@@ -54,20 +79,40 @@ stdenv.mkDerivation (finalAttrs: {
   '';
 
   postBuild = ''
+    export COMPANION_DIR="$TMPDIR/app-cast-companion"
+    mkdir -p "$COMPANION_DIR"
+    cp ${libreofficeKit} "$TMPDIR/libreoffice-kit.tgz"
+    tar -xzf "$TMPDIR/libreoffice-kit.tgz" -C "$TMPDIR"
+    sdk="$TMPDIR/package/frame-forwarding"
+    cp "$sdk/LICENSE" "$COMPANION_DIR/dsh-app-cast-helper.LICENSE"
+    swiftc -swift-version 5 -O \
+      -target ${swiftTargetArch}-apple-macosx14.0 \
+      -I "$sdk/include" \
+      -import-objc-header "$src/packages/experimental/app-cast/native/macos/Bridge.h" \
+      "$src/packages/experimental/app-cast/native/macos/"*.swift \
+      "$sdk/prebuilds/${platformKey}/libdsh_frame_forwarding_sdk.a" \
+      -lc++ -lbsm \
+      -framework ScreenCaptureKit -framework Metal -framework IOSurface \
+      -framework CoreFoundation -framework CoreMedia -framework CoreVideo \
+      -framework AppKit -framework CoreGraphics -framework ApplicationServices \
+      -o "$COMPANION_DIR/dsh-app-cast-helper"
     ${lib.getExe removeReferencesTo} -t ${stdenv.cc} -t ${apple-sdk} \
-      "$(swiftpmBinPath)/dsh-cua-native"
+      "$(swiftpmBinPath)/dsh-cua-native" \
+      "$COMPANION_DIR/dsh-app-cast-helper"
   '';
 
   installPhase = ''
     runHook preInstall
 
     python3 - "$(swiftpmBinPath)/dsh-cua-native" \
-      "$out/lib/dsh-cua-native/native/bin/${platformKey}" <<'PY'
+      "$out/lib/dsh-cua-native/native/bin/${platformKey}" \
+      "$TMPDIR/app-cast-companion/dsh-app-cast-helper" <<'PY'
     import sys
     from pathlib import Path
     from build_app import publish
 
-    publish(Path(sys.argv[1]), Path(sys.argv[2]), "-", Path("Info.plist"))
+    publish(Path(sys.argv[1]), Path(sys.argv[2]), "-", Path("Info.plist"),
+            Path(sys.argv[3]))
     PY
 
     runHook postInstall
