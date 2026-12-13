@@ -98,15 +98,15 @@
     },
     "bundles.better-sidebar": {
       "pname": "dsh-better-sidebar",
-      "version": "0.34.0",
-      "rawVersion": "0.34.0",
-      "date": "2026-12-12",
+      "version": "0.35.0",
+      "rawVersion": "0.35.0",
+      "date": "2026-12-13",
       "src": {
         "fetcher": "github",
         "owner": "omdsh-dev",
         "repo": "DSH-better-sidebar",
-        "tag": "v0.34.0",
-        "hash": "sha256-E0UFQXkIrwtIZSppbpJdAwjHuyIEqiRWZ7DMNmdrv9I="
+        "tag": "v0.35.0",
+        "hash": "sha256-3Qe9lcjQlBNpJ7Ki+fb7briMfrcvXeRYKtdpFrKqBDg="
       },
       "derived": {
         "pnpmDepsHash": {
