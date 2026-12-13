@@ -122,6 +122,25 @@ managed プロファイルで無効にするには、`profiles.<name>.patch` の
 これらのバンドルを削除しても、データディレクトリに書き込まれた内容は削除されません。
 切り替える前に `$DSH_HOME` または設定したデータディレクトリをバックアップしてください。
 
+## `0.3.0-rc.1`
+
+アップグレード前に[上流のリリースノート](https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.3.0-rc.1)を読んでください。
+
+### オプションバンドル
+
+- `bundles.client-ui-environment` は削除されました。代替は `bundles.client-ui-exec-host` で、セッションのツール呼び出しを、登録済みの実行ホストの選択したディレクトリで実行します。バンドル一覧から `client-ui-environment` を削除し、この機能が必要な場合は `client-ui-exec-host` を選択してください。
+- `bundles.deepseek-chat-import` は公式のオプションバンドルではなくなりました。バンドル一覧から削除してください。`bundles.chat-import` には影響ありません。
+
+### 削除された行とパッケージ
+
+- 上流で `environment`、`environment-ssh-config`、`tool-environment`、`client-ui-environment` の行と、`@deepseek-ai/dsh-environment`、`dsh-environment-local`、`dsh-environment-ssh`、`dsh-environment-ssh-config`、`dsh-fs-env`、`dsh-tool-environment` パッケージが削除されました。代替は `exec-host` 系の行とパッケージです。削除された行を対象にするカスタムプロファイルのパッチは更新してください。
+- `openssh`（`ssh`、`ssh-keygen`）は SSH 実行ホスト用に `dsh` のランタイム `PATH` に残ります。
+
+### プラグイン
+
+- 次のバンドルはエンジンのバージョン範囲に 0.3.0-rc.1 が含まれません：`bundles.genui`、`bundles.mnemon`、`bundles.cpa`、`bundles.remote`、`bundles.tui`、`bundles.turn-rewind`、`bundles.vision-toolkit`。このリポジトリではこれらに `overrideDshEngineVersion` を設定しています。`dsh-bundle-probe` で起動を確認しましたが、主要機能は個別に試していません。アップグレード後に各プラグインを確認してください。
+- 上流が `agent-loop.agents` キーを削除したため、`bundles.tui` はこのキーを設定しなくなりました。カスタムパッチにある場合は削除してください。
+
 ## `0.2.3-alpha.4`
 
 更新前に [`0.2.3-alpha.3`](https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.2.3-alpha.3)
