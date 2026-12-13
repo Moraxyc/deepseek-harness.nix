@@ -127,6 +127,25 @@ For cross-session memory, select `bundles.mneme` or `bundles.mnemon`. Data these
 bundles wrote under the data directory is not deleted by removing them; back up
 `$DSH_HOME` or the configured data directory before switching.
 
+## `0.3.0-rc.1`
+
+Before upgrading, read the [upstream release notes](https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.3.0-rc.1).
+
+### Optional bundles
+
+- `bundles.client-ui-environment` is removed. Its replacement is `bundles.client-ui-exec-host`, which runs a session's tool calls on a registered execution host in a chosen directory. Remove `client-ui-environment` from bundle selections, and select `client-ui-exec-host` if you need the feature.
+- `bundles.deepseek-chat-import` is no longer an official optional bundle. Remove it from bundle selections. `bundles.chat-import` is unaffected.
+
+### Removed rows and packages
+
+- Upstream removed the `environment`, `environment-ssh-config`, `tool-environment`, and `client-ui-environment` rows, and the `@deepseek-ai/dsh-environment`, `dsh-environment-local`, `dsh-environment-ssh`, `dsh-environment-ssh-config`, `dsh-fs-env`, and `dsh-tool-environment` packages. The `exec-host` rows and packages replace them. Update custom profile patches that target the removed rows.
+- `openssh` (`ssh`, `ssh-keygen`) stays in `dsh`'s runtime `PATH` for the SSH execution host.
+
+### Plugins
+
+- These bundles declare an engine range that excludes 0.3.0-rc.1: `bundles.genui`, `bundles.mnemon`, `bundles.cpa`, `bundles.remote`, `bundles.tui`, `bundles.turn-rewind`, and `bundles.vision-toolkit`. This repository sets `overrideDshEngineVersion` for them. `dsh-bundle-probe` confirmed that each one starts; the main features were not tested. Check each plugin after upgrading.
+- `bundles.tui` no longer sets `agent-loop.agents`, because upstream removed that key. Remove it from custom patches.
+
 ## `0.2.3-alpha.4`
 
 Before upgrading, read the upstream release notes for

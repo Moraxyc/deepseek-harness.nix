@@ -107,6 +107,25 @@ bundle 选择中删除 `bundles.personalized-recommendations`，并从 mutable p
 跨会话记忆请选择 `bundles.mneme` 或 `bundles.mnemon`。删除 bundle 不会删除这些插件
 写入数据目录的内容；切换前请备份 `$DSH_HOME` 或所配置的数据目录。
 
+## `0.3.0-rc.1`
+
+升级前请阅读[上游发行说明](https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.3.0-rc.1)。
+
+### 可选 Bundle
+
+- `bundles.client-ui-environment` 已移除。替代者为 `bundles.client-ui-exec-host`，它把会话的工具调用交给已注册的执行主机，在选定目录中运行。请从 bundle 列表中删除 `client-ui-environment`；需要该功能时改选 `client-ui-exec-host`。
+- `bundles.deepseek-chat-import` 不再是官方可选 bundle。请从 bundle 列表中删除。`bundles.chat-import` 不受影响。
+
+### 移除的行与包
+
+- 上游移除了 `environment`、`environment-ssh-config`、`tool-environment` 和 `client-ui-environment` 行，以及 `@deepseek-ai/dsh-environment`、`dsh-environment-local`、`dsh-environment-ssh`、`dsh-environment-ssh-config`、`dsh-fs-env`、`dsh-tool-environment` 包。`exec-host` 相关的行和包是替代者。自定义 profile patch 若指向已删除的行，需要更新。
+- `openssh`（`ssh`、`ssh-keygen`）仍保留在 `dsh` 运行时的 `PATH` 中，供 SSH 执行主机使用。
+
+### 插件
+
+- 以下 bundle 的引擎版本范围不包含 0.3.0-rc.1：`bundles.genui`、`bundles.mnemon`、`bundles.cpa`、`bundles.remote`、`bundles.tui`、`bundles.turn-rewind`、`bundles.vision-toolkit`。本仓库已为它们设置 `overrideDshEngineVersion`。`dsh-bundle-probe` 确认它们都能启动，主要功能未逐一测试。升级后请检查各插件。
+- 上游已移除 `agent-loop.agents` 键，`bundles.tui` 不再设置它。自定义 patch 中如有此键，请删除。
+
 ## `0.2.3-alpha.4`
 
 升级前请阅读 [`0.2.3-alpha.3`](https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.2.3-alpha.3)
