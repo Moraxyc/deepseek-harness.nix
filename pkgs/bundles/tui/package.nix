@@ -22,6 +22,8 @@ buildDshBundle (finalAttrs: {
     ./verify-source-files.patch
     ./verify-host-contract-node-shebang.patch
     ./verify-serial-gates.patch
+    # dsh 0.3.0-rc.1 removed the agent-loop `agents` config key.
+    ./rc1-agent-loop-agents.patch
   ];
 
   postPatch = ''

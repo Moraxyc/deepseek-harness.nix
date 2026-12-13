@@ -1,0 +1,26 @@
+--- a/cordis.patch.yml
++++ b/cordis.patch.yml
+@@ -47,13 +47,6 @@
+     thinking: enabled
+     reasoningEffort: max
+ 
+-# The TUI creates (or resumes) its agent at runtime through the agent
+-# factory; no declarative agents are started at boot, and the configured
+-# agent list stays the base's empty default.
+-- id: agent-loop
+-  config:
+-    agents: []
+-
+ # ── agent presets (issue #8) ────────────────────────────────────────────────
+ #
+ # The model-facing plugin set moves INTO the preset registry: every
+--- a/patch-surface.snapshot.json
++++ b/patch-surface.snapshot.json
+@@ -24,7 +24,6 @@
+   "configOverrides": [
+     "system-prompt",
+     "llm-deepseek",
+-    "agent-loop",
+     "sandbox-policy",
+     "approval",
+     "session-persistence-jsonl"
