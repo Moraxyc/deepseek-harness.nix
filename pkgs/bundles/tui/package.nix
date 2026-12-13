@@ -17,13 +17,12 @@ buildDshBundle (finalAttrs: {
     # dsh 0.2.2-alpha.2 dropped the list-agents export and moved tool-ralph
     # into an optional bundle.
     ./alpha2-liangshen-delegation.patch
-    ./alpha4-session-store.patch
+    # Upstream tui already constructs detached sessions via SessionLibrary probe since 0.21.x.
     ./btw-side-question-settle.patch
     ./verify-source-files.patch
     ./verify-host-contract-node-shebang.patch
     ./verify-serial-gates.patch
-    # dsh 0.3.0-rc.1 removed the agent-loop `agents` config key.
-    ./rc1-agent-loop-agents.patch
+    # Upstream tui gates the agent-loop row on the installed version since 0.21.x.
   ];
 
   postPatch = ''
