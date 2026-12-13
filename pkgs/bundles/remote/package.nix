@@ -11,6 +11,8 @@ buildDshBundle (finalAttrs: {
   npmDepsHash = dshSources."bundles.remote".npmDepsHash;
   npmFlags = [ "--legacy-peer-deps" ];
   dontNpmBuild = true;
+  # Probe: gate-only on dsh 0.3.0-rc.1; boots with the exact-version exemption.
+  overrideDshEngineVersion = true;
   installation = dsh-runtime;
   # Keep the hard dependency local so the installation cannot replace it.
   installationKeep = [ "dsh-better-sidebar" ];

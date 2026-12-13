@@ -15,6 +15,8 @@ buildDshBundle.fromPnpmWorkspace (finalAttrs: {
   npmDeps = null;
   npmConfigHook = pnpmConfigHook;
   npmBuildScript = "build";
+  # Probe: gate-only on dsh 0.3.0-rc.1; boots with the exact-version exemption.
+  overrideDshEngineVersion = true;
   installation = dsh-runtime;
 
   __darwinAllowLocalNetworking = true;

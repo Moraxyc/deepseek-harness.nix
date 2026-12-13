@@ -9,6 +9,8 @@ buildDshBundle.fromPnpmWorkspace (finalAttrs: {
   pname = "dsh-genui";
   inherit (dshSources."bundles.genui") version src;
   deployPackage = "@changfenhuang/dsh-genui";
+  # Probe: gate-only on dsh 0.3.0-rc.1; boots with the exact-version exemption.
+  overrideDshEngineVersion = true;
   installation = dsh-runtime;
 
   pnpmDepsHash = dshSources."bundles.genui".pnpmDepsHash;

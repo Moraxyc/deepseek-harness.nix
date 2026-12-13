@@ -17,6 +17,8 @@ buildDshBundle (finalAttrs: {
     runHook postCheck
   '';
 
+  # Probe: gate-only on dsh 0.3.0-rc.1; boots with the exact-version exemption.
+  overrideDshEngineVersion = true;
   installation = dsh-runtime;
 
   passthru.requiresWeb = true;
