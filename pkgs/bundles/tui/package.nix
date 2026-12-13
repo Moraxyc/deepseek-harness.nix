@@ -22,6 +22,8 @@ buildDshBundle (finalAttrs: {
     ./verify-source-files.patch
     ./verify-host-contract-node-shebang.patch
     ./verify-serial-gates.patch
+    # 0.21.x verify script needs a package scope in its tmpdir or the Loader cannot resolve the fake bundle on Linux.
+    ./verify-model-selection-scope.patch
     # Upstream tui gates the agent-loop row on the installed version since 0.21.x.
   ];
 
