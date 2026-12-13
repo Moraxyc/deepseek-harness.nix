@@ -283,20 +283,20 @@
     },
     "bundles.tui": {
       "pname": "dsh-tui",
-      "version": "0.20.2",
-      "rawVersion": "0.20.2",
-      "date": "2026-11-19",
+      "version": "0.21.1",
+      "rawVersion": "0.21.1",
+      "date": "2026-12-13",
       "src": {
         "fetcher": "github",
         "owner": "ccch1mneyyy",
         "repo": "dsh-TUI",
-        "rev": "refs/tags/v0.20.2",
-        "hash": "sha256-LvG0HgpIftWHpTUQ2aejOKrsO0QK78k2QTelCla718g=",
+        "rev": "refs/tags/v0.21.1",
+        "hash": "sha256-7Fls7S3jOGNjM4xZ0dcXeF2aPLmCak+43OarMA/TLvI=",
         "fetchSubmodules": true
       },
       "derived": {
         "pnpmDepsHash": {
-          "hash": "sha256-COQd1nMYV2Z/jonvNmAUBsmwmc8j/vFqcTsWf6lxraE="
+          "hash": "sha256-c81YrP5nagLh+QaKPy6WtRH8d2kzdZJLoVpOgvKQsWY="
         }
       },
       "fingerprint": "sha256-4tpzxF4Ye7Jsl5jzyoGVORhTUzasmudYchY67r34Lx4="
