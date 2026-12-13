@@ -33,7 +33,7 @@
         import LocalSandbox from '@deepseek-ai/dsh-sandbox-local'
         import SandboxPolicyService from '@deepseek-ai/dsh-sandbox-policy'
         import { checkSessionLog, SessionId, SESSION_FORMAT_VERSION } from '@deepseek-ai/dsh-session'
-        import { ArraySessionData } from '@deepseek-ai/dsh-session-data'
+        import { ArraySessionData, SessionDataService } from '@deepseek-ai/dsh-session-data'
         import { Session } from '@deepseek-ai/dsh-session-store'
         import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
         import LocalSubprocessRuntime from '@deepseek-ai/dsh-subprocess-local'
@@ -59,6 +59,7 @@
 
         const ctx = new Context()
         try {
+          await ctx.plugin(SessionDataService)
           await ctx.plugin(SessionProjectionRegistry)
           await ctx.plugin(SystemPrompt)
           await ctx.plugin(LocalFileSystem, { cwd: root })
