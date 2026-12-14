@@ -17,27 +17,6 @@
     "requiresWeb": true,
     "platforms": []
   },
-  "@deepseek-ai/dsh-cua-bundle": {
-    "attr": "cua-bundle",
-    "pname": "dsh-cua-bundle",
-    "description": "Allow the agent to directly control applications on your computer.",
-    "descriptionZh": "允许智能体直接操作电脑上的应用程序。",
-    "descriptionJa": "エージェントがパソコン上のアプリを直接操作できるようにします。",
-    "requiresWeb": true,
-    "platforms": [
-      "darwin",
-      "win32"
-    ]
-  },
-  "@deepseek-ai/dsh-cua-mcp": {
-    "attr": "cua-mcp",
-    "pname": "dsh-cua-mcp",
-    "description": "Serve Computer Use to Codex, Claude Code, and other MCP clients from the cua-mcp profile: cua_run_code runs persistent programs against desktop applications, and cua_reset clears them.",
-    "descriptionZh": "通过 cua-mcp profile 向 Codex、Claude Code 等 MCP 客户端提供自动电脑操作能力：cua_run_code 对桌面应用运行持久程序，cua_reset 清空程序环境。",
-    "descriptionJa": "cua-mcp プロファイルから Codex、Claude Code などの MCP クライアントに Computer Use を提供します。cua_run_code はデスクトップアプリに対して永続的なプログラムを実行し、cua_reset はそれをクリアします。",
-    "requiresWeb": false,
-    "platforms": []
-  },
   "@deepseek-ai/dsh-experimental-auto-review": {
     "attr": "experimental-auto-review",
     "pname": "dsh-experimental-auto-review",
