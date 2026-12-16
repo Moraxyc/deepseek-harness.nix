@@ -193,19 +193,19 @@
     },
     "bundles.harbor": {
       "pname": "dsh-harbor",
-      "version": "0.1.0-rc.4-unstable-2026-12-15",
-      "rawVersion": "9e73228d07ae3c1974e1263db42eb9ad330515c2",
-      "date": "2026-12-15",
+      "version": "0.1.0-rc.4-unstable-2026-12-16",
+      "rawVersion": "e83cc14359b8158f98b546f15215fbef3e20bf66",
+      "date": "2026-12-16",
       "src": {
         "fetcher": "github",
         "owner": "ZSeven-W",
         "repo": "dsh-harbor",
-        "rev": "9e73228d07ae3c1974e1263db42eb9ad330515c2",
-        "hash": "sha256-lDRpGt2lrm4Vc0Yepiv5ZYsNpF3T+5cTYGb7VWt2n10="
+        "rev": "e83cc14359b8158f98b546f15215fbef3e20bf66",
+        "hash": "sha256-Du++Y6dCmdxi46K19XV3vFNuQRAZbBwk0eI2NRXiZe0="
       },
       "derived": {
         "npmDepsHash": {
-          "hash": "sha256-GvFLvN99nIN7jC3uKqt4A6LafkRPfxUUUPSohiAEycU="
+          "hash": "sha256-OSOCaCbmq0fKUYGxfqkukj5D5VPoVjceusScNe2f0YE="
         }
       },
       "fingerprint": "sha256-4foia8OCrwTQiBxblTot+zbmSNDLlNuqGyEVwgKk4UA="
