@@ -89,6 +89,17 @@ let
     else
       throw "dsh profile: invalid mode '${mode}', expected 'managed' or 'mutable'";
 
+  rewriteJsExprs =
+    value:
+    if lib.isString value && lib.hasPrefix "!!js " value then
+      { __jsExpr = lib.removePrefix "!!js " value; }
+    else if lib.isList value then
+      map rewriteJsExprs value
+    else if lib.isAttrs value && !(value ? outPath || value ? __toString) then
+      lib.mapAttrs (_: rewriteJsExprs) value
+    else
+      value;
+
   warnPatchMigrations =
     location: patch:
     if !lib.isList patch then
@@ -324,7 +335,7 @@ let
           ];
       rawPatchFile =
         if lib.isList rawPatch then
-          writers.writeYAML "dsh-profile-${targetName}-raw-cordis.patch.yml" rawPatch
+          writers.writeYAML "dsh-profile-${targetName}-raw-cordis.patch.yml" (rewriteJsExprs rawPatch)
         else
           writeText "dsh-profile-${targetName}-raw-cordis.patch.yml" rawPatch;
       patchLayers =
@@ -783,7 +794,7 @@ let
         if validatedHomePatch == null then
           null
         else
-          writers.writeYAML "dsh-home-cordis.patch.yml" validatedHomePatch;
+          writers.writeYAML "dsh-home-cordis.patch.yml" (rewriteJsExprs validatedHomePatch);
       profileTemplates = makeProfileTemplates { inherit profileSpecs; };
       seedProfiles = makeProfileSeeder {
         inherit

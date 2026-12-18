@@ -60,6 +60,8 @@ in
       description = ''
         Home-level Cordis patch layer managed at
         `$DSH_HOME/cordis.patch.yml`. Leave unset to keep the file unmanaged.
+        String values starting with `"!!js "` are rewritten into `__jsExpr`
+        expressions evaluated by dsh at boot.
       '';
     };
 

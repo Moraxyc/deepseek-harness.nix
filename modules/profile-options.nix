@@ -115,7 +115,9 @@ let
         description = ''
           The profile's `cordis.patch.yml` layer, applied after bundle
           layers. Accepts a list of Cordis patch operations or a raw YAML
-          string for existing configurations.
+          string for existing configurations. In list form, string values
+          starting with `"!!js "` are rewritten into `__jsExpr` expressions
+          evaluated by dsh at boot.
         '';
       };
 

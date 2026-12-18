@@ -44,6 +44,12 @@ description: カスタムプロファイル、パッケージのオーバーラ�
 `$DSH_HOME/cordis.patch.yml` を管理します。選択したプロファイルのパッチの後に
 適用され、すべてのプロファイルで共有されます。
 
+リスト形式のパッチ（`profiles.<name>.patch` または `programs.dsh.patch`）では、
+`"!!js "` で始まる文字列値が起動時に dsh が評価する `{ __jsExpr = ...; }` 式に
+変換されます（例: `"!!js process.env.API_TOKEN ?? ''"`）。式に余分な YAML
+クォートを付けないでください。また、ビルド時の起動チェックでは実行時環境変数が
+未設定になるため、フォールバック値を指定してください。
+
 ## NixOS Web サービス
 
 `services.dsh` を有効にすると、Web プリセットを systemd ユニットとして実行できます。

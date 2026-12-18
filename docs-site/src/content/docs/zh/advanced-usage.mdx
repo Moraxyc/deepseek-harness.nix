@@ -41,6 +41,11 @@ description: 自定义 profile、包覆盖、服务和反向代理配置。
 `$DSH_HOME/cordis.patch.yml`。该层在所选 profile 的 patch 之后应用，并由
 所有 profile 共用。
 
+在列表形式的 patch（`profiles.<name>.patch` 或 `programs.dsh.patch`）中，以
+`"!!js "` 开头的字符串会自动转换为 `{ __jsExpr = ...; }` 表达式，由 dsh 在启动时
+求值（例如 `"!!js process.env.API_TOKEN ?? ''"`）。表达式不要额外加 YAML 引号；
+若涉及构建期启动检查，请为运行时环境变量提供默认值。
+
 ## NixOS Web 服务
 
 启用 `services.dsh` 可以把 web preset 作为 systemd 单元运行。默认只监听
