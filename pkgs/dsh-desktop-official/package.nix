@@ -25,7 +25,6 @@
   removeReferencesTo,
   python3,
   python3Packages,
-  vips,
   xcbuild,
 
   dshDesktopPnpm ? dsh-runtime.passthru.pnpm,
@@ -39,7 +38,6 @@ let
   appExecutable =
     if isDarwin then "${appDir}/Contents/MacOS/DeepSeek Harness" else "${appDir}/DeepSeek Harness";
   runtimeRoot = "${appDir}/${if isDarwin then "Contents/Resources" else "resources"}";
-  vipsLib = lib.getLib vips;
   storeReferencesToStrip = lib.optionals isDarwin [
     stdenv.cc
     apple-sdk
@@ -227,6 +225,29 @@ stdenvNoCC.mkDerivation (finalAttrs: {
       )
     '';
 
+  doInstallCheck = true;
+  installCheckPhase = ''
+    runHook preInstallCheck
+  ''
+  + lib.optionalString isLinux ''
+    LD_LIBRARY_PATH="${
+      lib.makeLibraryPath [
+        finalAttrs.passthru.sharpLibvips
+        libGL
+        stdenv.cc.cc.lib
+      ]
+    }" node - <<'EOF'
+    const sharp = require("${dsh-runtime}/node_modules/sharp");
+    sharp({ create: { width: 8, height: 8, channels: 3, background: { r: 1, g: 2, b: 3 } } })
+      .png()
+      .toBuffer()
+      .then((png) => console.log("dsh-desktop: sharp", sharp.versions.vips, png.length));
+    EOF
+  ''
+  + ''
+    runHook postInstallCheck
+  '';
+
   desktopItems = lib.optional isLinux (makeDesktopItem {
     name = desktopId;
     desktopName = "DeepSeek Harness";
@@ -262,21 +283,16 @@ stdenvNoCC.mkDerivation (finalAttrs: {
             exit 1
           fi
 
-          addon_series="''${soname#libvips-cpp.so.}"
-          addon_series="''${addon_series%.*}"
-          vips_series="${lib.versions.majorMinor vips.version}"
-          if [ "$addon_series" != "$vips_series" ]; then
-            echo "dsh-desktop: sharp addon requires $soname (series $addon_series), but nixpkgs links vips ${vips.version} (series $vips_series)" >&2
+          # sharp ships the libvips its addon links against; nixpkgs vips moves
+          # on a different series, so borrowing it breaks the ABI match.
+          libvips="$(find ${dsh-runtime} -path "*/@img/sharp-libvips-*/lib/$soname" -print -quit)"
+          if [ -z "$libvips" ]; then
+            echo "dsh-desktop: sharp addon requires $soname, but dsh-runtime ships no matching @img/sharp-libvips-* copy" >&2
             exit 1
           fi
 
-          set -- $(find ${vipsLib}/lib -maxdepth 1 -type f -name 'libvips-cpp.so.*')
-          if [ "$#" -ne 1 ]; then
-            echo "dsh-desktop: expected one libvips-cpp.so.* in ${vipsLib}/lib, found $#" >&2
-            exit 1
-          fi
           mkdir -p "$out/lib"
-          ln -s "$1" "$out/lib/$soname"
+          ln -s "$libvips" "$out/lib/$soname"
           test -e "$out/lib/$soname"
         '';
     pythonEnv = python3.withPackages (
