@@ -12,7 +12,7 @@
     "@react-router/node": "^8.5.1",
     "fumadocs-core": "^16.19.4",
     "fumadocs-mdx": "^16.0.0",
-    "fumadocs-ui": "^16.19.4",
+    "fumadocs-ui": "^17.0.0",
     "isbot": "^5.2.3",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
