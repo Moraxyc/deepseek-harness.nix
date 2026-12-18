@@ -98,6 +98,14 @@ managed プロファイルで無効にするには、`profiles.<name>.patch` の
 `bundles.web-app` に Schedule が含まれるようになりました。プロファイルとパッチの変更については、
 以下の `0.2.1-alpha.1` の項目にある Schedule の手順に従ってください。
 
+### `bundles.cua-bundle`
+
+この属性は上流 `0.3.0-rc.4` で削除されました。Computer use は `bundles.web-app` の組み込みプラグイン設定（`ui-cua.enabled`）になり、macOS と Windows では `0.3.0-rc.2` から既定で有効です。バンドル一覧から `bundles.cua-bundle` を削除してください。無効のままにするには、管理モードのプロファイルに `config.enabled = false` の `ui-cua` パッチを明示します。
+
+### `bundles.cua-mcp`
+
+この属性は `0.3.0-rc.4` で公式オプションバンドルではなくなりました。上流は `cua-mcp` プロファイルテンプレートをインストールに同梱します。バンドル一覧から `bundles.cua-mcp` を削除し、MCP クライアントに Computer use を提供するには `dsh --profile cua-mcp` を実行してください。
+
 ### このリポジトリで削除されたバンドル
 
 以下のバンドルはこのリポジトリではもう維持されていません。`withBundles` と
@@ -121,6 +129,20 @@ managed プロファイルで無効にするには、`profiles.<name>.patch` の
 セッションをまたぐメモリーには `bundles.mneme` または `bundles.mnemon` を選択してください。
 これらのバンドルを削除しても、データディレクトリに書き込まれた内容は削除されません。
 切り替える前に `$DSH_HOME` または設定したデータディレクトリをバックアップしてください。
+
+## `0.3.0-rc.4`
+
+アップグレード前に[上流のリリースノート](https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.3.0-rc.4)を読んでください。
+
+### Computer use
+
+- `bundles.cua-bundle` は削除され、`bundles.cua-mcp` はオプションバンドルではなくなりました。[`bundles.cua-bundle`](#bundlescua-bundle) と [`bundles.cua-mcp`](#bundlescua-mcp) を参照してください。
+- `bundles.web-app` に `cua-runtime` 行が入り、Computer use は上流 `0.3.0-rc.2` 以降 macOS と Windows で既定で有効です。無効にするには、プロファイルパッチで `ui-cua` 行に `config.enabled = false` を設定します。
+- ネイティブプロバイダーは組み込みの `computer-use` スキルを既定で提供します。同名スキルを残すには `cua-macos` プロバイダーの項目で `offerSkill: false` を設定します。
+
+### Chat プリセット
+
+Web、Desktop、`sdk-preset` では、組み込みの `chat` プリセットが利用可能な `web_search` と `web_fetch` のみを提供し、作業ディレクトリの行を省略します。他のツール呼び出しは `UNKNOWN_TOOL` を返します。`preset-chat.config.plugins` を置き換えるプロファイルパッチは自身のリストを保持します。上流に合わせるには `tool-registry-native` と `optional-working-directory-context` を含めます。
 
 ## `0.3.0-rc.1`
 

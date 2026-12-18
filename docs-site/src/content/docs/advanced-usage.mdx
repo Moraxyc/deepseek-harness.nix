@@ -407,13 +407,15 @@ profile; keep managed mode declarative and add profile plugins as Nix Bundles.
 
 ## macOS Computer Use
 
-Computer Use ships as an optional bundle on Apple silicon Macs
-(`aarch64-darwin`). Select it explicitly for a declarative profile:
+Computer Use is a built-in plugin of `bundles.web-app` on macOS and on by
+default since upstream `0.3.0-rc.2`. Turn the switch off with a profile patch:
 
 ```nix
-programs.dsh.profiles.web.bundles = with pkgs.dsh.bundles; [
-  web-app
-  cua-bundle
+programs.dsh.profiles.web.patch = [
+  {
+    id = "ui-cua";
+    config.enabled = false;
+  }
 ];
 ```
 
