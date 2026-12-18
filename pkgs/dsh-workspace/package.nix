@@ -83,7 +83,7 @@ buildNpmPackage (finalAttrs: {
     install -Dm644 ${dsh-system}/bin/system.node native/system/packages/${platformKey}/bin/system.node
   ''
   + lib.optionalString cuaIsAvailable ''
-    cp -r ${dsh-cua-native}/lib/dsh-cua-native/. packages/experimental/cua-macos/
+    cp -r ${dsh-cua-native}/lib/dsh-cua-native/. packages/computer-use/cua-macos/
   '';
 
   preConfigure = ''
