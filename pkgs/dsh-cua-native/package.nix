@@ -31,7 +31,7 @@ stdenv.mkDerivation (finalAttrs: {
   pname = "dsh-cua-native";
   inherit (dsh-workspace) src version;
 
-  sourceRoot = "${finalAttrs.src.name}/packages/experimental/cua-macos/native";
+  sourceRoot = "${finalAttrs.src.name}/packages/computer-use/cua-macos/native";
   strictDeps = true;
   disallowedReferences = [
     stdenv.cc
@@ -45,7 +45,7 @@ stdenv.mkDerivation (finalAttrs: {
   # build.mjs, which shells out to xcrun and codesign.
   prePatch = ''
     expectedKit=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["devDependencies"]["@deepseek-ai/libreoffice-kit"])' \
-      "$src/packages/experimental/app-cast/package.json")
+      "$src/packages/computer-use/app-cast/package.json")
     test "$expectedKit" = "${libreofficeKitVersion}" || {
       printf 'dsh-cua-native: libreoffice-kit pin %s != app-cast %s\n' "${libreofficeKitVersion}" "$expectedKit" >&2
       exit 1
@@ -88,8 +88,8 @@ stdenv.mkDerivation (finalAttrs: {
     swiftc -swift-version 5 -O \
       -target ${swiftTargetArch}-apple-macosx14.0 \
       -I "$sdk/include" \
-      -import-objc-header "$src/packages/experimental/app-cast/native/macos/Bridge.h" \
-      "$src/packages/experimental/app-cast/native/macos/"*.swift \
+      -import-objc-header "$src/packages/computer-use/app-cast/native/macos/Bridge.h" \
+      "$src/packages/computer-use/app-cast/native/macos/"*.swift \
       "$sdk/prebuilds/${platformKey}/libdsh_frame_forwarding_sdk.a" \
       -lc++ -lbsm \
       -framework ScreenCaptureKit -framework Metal -framework IOSurface \
