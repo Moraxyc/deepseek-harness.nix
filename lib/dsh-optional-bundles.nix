@@ -2,7 +2,6 @@
   lib,
   buildDshBundle,
   dsh-runtime,
-  dsh-cua-native,
   dshSources,
 }:
 let
@@ -15,14 +14,9 @@ let
       inherit (entry) pname;
       installation = dsh-runtime;
 
-      passthru =
-        lib.optionalAttrs entry.requiresWeb {
-          requiresWeb = true;
-        }
-        // lib.optionalAttrs (packageName == "@deepseek-ai/dsh-cua-mcp") {
-          standalone = true;
-          requiresMcp = true;
-        };
+      passthru = lib.optionalAttrs entry.requiresWeb {
+        requiresWeb = true;
+      };
 
       meta = {
         inherit (entry) description;
@@ -31,9 +25,7 @@ let
         homepage = "https://github.com/deepseek-ai/deepseek-harness";
         license = lib.licenses.mit;
         platforms =
-          if packageName == "@deepseek-ai/dsh-cua-bundle" then
-            dsh-cua-native.meta.platforms
-          else if entry.platforms == [ ] then
+          if entry.platforms == [ ] then
             lib.platforms.unix
           else
             lib.concatMap (platform: lib.platforms.${platform}) entry.platforms;
