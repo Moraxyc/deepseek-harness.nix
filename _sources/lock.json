@@ -245,19 +245,19 @@
     },
     "bundles.remote": {
       "pname": "dsh-remote",
-      "version": "1.6.12",
-      "rawVersion": "1.6.12",
+      "version": "2.0.0",
+      "rawVersion": "2.0.0",
       "date": "2026-12-17",
       "src": {
         "fetcher": "github",
         "owner": "flymysql",
         "repo": "dsh-remote",
-        "tag": "v1.6.12",
-        "hash": "sha256-z49c5HzvdBdcqcaGfvu//M0VhdjIUeG+roGTzlzd+N8="
+        "tag": "v2.0.0",
+        "hash": "sha256-x+qz+CV11Mv4+Q2QIVcg9cTVjNuGq36M5515EbuFEFo="
       },
       "derived": {
         "npmDepsHash": {
-          "hash": "sha256-AcvP0OZas/37e2I2NzqmfKX8uJ3Zl2nWQkrNDZrYnYE="
+          "hash": "sha256-WCtdbD+mLi/awvDuwx9SBNGqjwQ0LspfXTmRRcm/tBE="
         }
       },
       "fingerprint": "sha256-MgDuKq8if6am5/340WDABCrw8PktH0Wul0c05Gf/020="
