@@ -87,6 +87,14 @@ bundle 选择中删除 `bundles.personalized-recommendations`，并从 mutable p
 `bundles.web-app` 现在直接包含 Schedule。profile 和 patch 的调整方法见下方
 `0.2.1-alpha.1` 条目的 Schedule 说明。
 
+### `bundles.cua-bundle`
+
+该属性在上游 `0.3.0-rc.4` 中移除。Computer use 现为 `bundles.web-app` 的内置插件设置（`ui-cua.enabled`），在 macOS 与 Windows 上自 `0.3.0-rc.2` 起默认开启。请从 bundle 列表中删除 `bundles.cua-bundle`；如需保持关闭，托管模式 profile 需要显式写入 `config.enabled = false` 的 `ui-cua` patch。
+
+### `bundles.cua-mcp`
+
+该属性在 `0.3.0-rc.4` 中不再是官方可选 bundle。上游随安装提供 `cua-mcp` profile 模板。请从 bundle 列表中删除 `bundles.cua-mcp`，改用 `dsh --profile cua-mcp` 向 MCP 客户端提供 Computer use。
+
 ### 本仓库移除的 bundle
 
 以下 bundle 不再由本仓库维护。请从 `withBundles` 和
@@ -106,6 +114,20 @@ bundle 选择中删除 `bundles.personalized-recommendations`，并从 mutable p
 
 跨会话记忆请选择 `bundles.mneme` 或 `bundles.mnemon`。删除 bundle 不会删除这些插件
 写入数据目录的内容；切换前请备份 `$DSH_HOME` 或所配置的数据目录。
+
+## `0.3.0-rc.4`
+
+升级前请阅读[上游发行说明](https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.3.0-rc.4)。
+
+### Computer use
+
+- `bundles.cua-bundle` 已移除，`bundles.cua-mcp` 不再是可选 bundle；见 [`bundles.cua-bundle`](#bundlescua-bundle) 与 [`bundles.cua-mcp`](#bundlescua-mcp)。
+- `bundles.web-app` 现包含 `cua-runtime` 行，Computer use 在 macOS 与 Windows 上自上游 `0.3.0-rc.2` 起默认开启。如需保持关闭，请在 profile patch 中为 `ui-cua` 行设置 `config.enabled = false`。
+- 原生提供程序默认提供内置 `computer-use` 技能；如需保留同名技能，请在 `cua-macos` 提供程序条目上设置 `offerSkill: false`。
+
+### Chat 预设
+
+在 Web、Desktop 和 `sdk-preset` 中，内置 `chat` 预设仅提供可用的 `web_search` 与 `web_fetch`，并省略工作目录行；调用其他工具会返回 `UNKNOWN_TOOL`。替换 `preset-chat.config.plugins` 的 profile patch 保留自身列表；要与上游一致，请包含 `tool-registry-native` 与 `optional-working-directory-context`。
 
 ## `0.3.0-rc.1`
 

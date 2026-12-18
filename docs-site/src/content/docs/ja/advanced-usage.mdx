@@ -401,13 +401,15 @@ managed モードでは次回起動時にこれら 3 つのファイルがすべ
 
 ## macOS Computer Use
 
-Computer Use は Apple シリコン搭載 Mac（`aarch64-darwin`）にオプションのバンドルとして同梱されます。
-宣言的なプロファイルでは、明示的に選択してください。
+Computer Use は `bundles.web-app` の macOS 向け組み込みプラグインで、上流 `0.3.0-rc.2` から既定で有効です。
+無効にするにはプロファイルパッチを使います。
 
 ```nix
-programs.dsh.profiles.web.bundles = with pkgs.dsh.bundles; [
-  web-app
-  cua-bundle
+programs.dsh.profiles.web.patch = [
+  {
+    id = "ui-cua";
+    config.enabled = false;
+  }
 ];
 ```
 

@@ -102,6 +102,21 @@ This attribute was removed in upstream `0.2.1-alpha.1`. Remove it from your
 bundle selections; `bundles.web-app` now includes Schedule. Follow the Schedule
 instructions in the `0.2.1-alpha.1` entry below for profile and patch changes.
 
+### `bundles.cua-bundle`
+
+This attribute was removed in upstream `0.3.0-rc.4`. Computer use is now a
+built-in plugin setting of `bundles.web-app` (`ui-cua.enabled`), on by default
+on macOS and Windows since `0.3.0-rc.2`. Remove `bundles.cua-bundle` from your
+bundle selections; a managed profile needs an explicit `ui-cua` patch with
+`config.enabled = false` to keep it off.
+
+### `bundles.cua-mcp`
+
+This attribute is no longer an official optional bundle in `0.3.0-rc.4`.
+Upstream ships the `cua-mcp` profile template inside the installation. Remove
+`bundles.cua-mcp` from your bundle selections, and run
+`dsh --profile cua-mcp` to serve Computer use to MCP clients.
+
 ### Bundles removed from this repository
 
 The following bundles are no longer maintained here. Remove them from
@@ -126,6 +141,20 @@ implementations are deleted, so nothing of theirs is built or linked.
 For cross-session memory, select `bundles.mneme` or `bundles.mnemon`. Data these
 bundles wrote under the data directory is not deleted by removing them; back up
 `$DSH_HOME` or the configured data directory before switching.
+
+## `0.3.0-rc.4`
+
+Before upgrading, read the [upstream release notes](https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.3.0-rc.4).
+
+### Computer use
+
+- `bundles.cua-bundle` is removed and `bundles.cua-mcp` is no longer an optional bundle; see [`bundles.cua-bundle`](#bundlescua-bundle) and [`bundles.cua-mcp`](#bundlescua-mcp).
+- `bundles.web-app` carries the `cua-runtime` row, and Computer use is on by default on macOS and Windows since upstream `0.3.0-rc.2`. Add a profile patch with row `ui-cua` and `config.enabled = false` to keep it off.
+- The native provider offers the built-in `computer-use` skill by default; set `offerSkill: false` on the `cua-macos` provider entry to keep your own skill.
+
+### Chat preset
+
+On Web, Desktop, and `sdk-preset`, the built-in `chat` preset offers only `web_search` and `web_fetch` when available, and omits the working directory line; other tool calls return `UNKNOWN_TOOL`. A profile patch that replaces `preset-chat.config.plugins` keeps its own list; include `tool-registry-native` and `optional-working-directory-context` to match upstream.
 
 ## `0.3.0-rc.1`
 
