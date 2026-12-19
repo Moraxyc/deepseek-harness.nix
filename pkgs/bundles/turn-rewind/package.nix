@@ -5,7 +5,7 @@
   buildDshBundle,
   copyTree,
   dsh-runtime,
-  git,
+  gitMinimal,
   pnpmConfigHook,
   pnpm_11,
 }:
@@ -25,7 +25,7 @@ buildDshBundle (finalAttrs: {
   npmBuildScript = "build";
   nativeBuildInputs = [
     pnpm_11
-    git
+    gitMinimal
   ];
   disallowedReferences = [ pnpm_11 ];
   doCheck = true;
@@ -42,7 +42,7 @@ buildDshBundle (finalAttrs: {
   # The upstream peer ranges exclude the pinned runtime.
   overrideDshEngineVersion = true;
   installation = dsh-runtime;
-  runtimeDeps = [ git ];
+  runtimeDeps = [ gitMinimal ];
 
   installPhase = ''
     runHook preInstall
