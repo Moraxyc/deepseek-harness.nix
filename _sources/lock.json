@@ -226,15 +226,15 @@
     },
     "bundles.mnemon": {
       "pname": "dsh-mnemon",
-      "version": "0.5.71",
-      "rawVersion": "0.5.71",
-      "date": "2026-12-17",
+      "version": "0.5.72",
+      "rawVersion": "0.5.72",
+      "date": "2026-12-18",
       "src": {
         "fetcher": "github",
         "owner": "omdsh-dev",
         "repo": "dsh-mnemon",
-        "tag": "v0.5.71",
-        "hash": "sha256-w84q6t429dvdo8NKa9KE9e/pb4RpTrNeHUPBZbSKRp8="
+        "tag": "v0.5.72",
+        "hash": "sha256-VO/+o7sVLH38eGltyZXPwS/tkLeaehNo95FhLB1Npfc="
       },
       "derived": {
         "pnpmDepsHash": {
