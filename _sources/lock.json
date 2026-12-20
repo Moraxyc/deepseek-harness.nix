@@ -303,15 +303,15 @@
     },
     "bundles.turn-rewind": {
       "pname": "dsh-turn-rewind",
-      "version": "0.3.16",
-      "rawVersion": "0.3.16",
-      "date": "2026-12-15",
+      "version": "0.3.17",
+      "rawVersion": "0.3.17",
+      "date": "2026-12-19",
       "src": {
         "fetcher": "github",
         "owner": "Anionex",
         "repo": "dsh-turn-rewind",
-        "tag": "v0.3.16",
-        "hash": "sha256-pcu56VvKy0zi/iUQB0xRys8woz37Miboce/JCsRnICo="
+        "tag": "v0.3.17",
+        "hash": "sha256-W22pNCUp/6B80UUu751Mxs0X4kByicTnFvb5GLsY4Uo="
       },
       "derived": {
         "pnpmDepsHash": {
