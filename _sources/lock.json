@@ -174,15 +174,15 @@
     },
     "bundles.genui": {
       "pname": "dsh-genui",
-      "version": "0.21.0-unstable-2026-12-21",
-      "rawVersion": "81c99be7e21f283483363f267b67c50bfddc9147",
-      "date": "2026-12-21",
+      "version": "0.21.0-unstable-2026-12-22",
+      "rawVersion": "11d76370d8987565211b1ccb769e074e80046812",
+      "date": "2026-12-22",
       "src": {
         "fetcher": "github",
         "owner": "omdsh-dev",
         "repo": "dsh-genui",
-        "rev": "81c99be7e21f283483363f267b67c50bfddc9147",
-        "hash": "sha256-MjS3vWDshGPpsZ+JQjA1+RNHwwDO/T76xKE4nSOn4ok="
+        "rev": "11d76370d8987565211b1ccb769e074e80046812",
+        "hash": "sha256-51vZ+1ObtdkZA050EJjjp1Ct9vI/wUpMLppMmMKOGRM="
       },
       "derived": {
         "pnpmDepsHash": {
