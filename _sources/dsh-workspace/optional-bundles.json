@@ -2,8 +2,8 @@
   "@deepseek-ai/dsh-client-ui-connectors": {
     "attr": "client-ui-connectors",
     "pname": "dsh-client-ui-connectors",
-    "description": "Adds a Connectors tab to Plugins for viewing, installing, and opening the official connectors.",
-    "descriptionZh": "在“插件”页新增“连接器”标签，可查看、安装和打开官方连接器。",
+    "description": "Install and open official connectors from the Connectors group in Plugins, or add custom MCP servers.",
+    "descriptionZh": "在“插件”页的“连接器”分组中安装和打开官方连接器，也可添加自定义 MCP 服务器。",
     "descriptionJa": "「プラグイン」に「コネクタ」タブを追加し、公式コネクタの確認、インストール、表示を行えます。",
     "requiresWeb": true,
     "platforms": []
@@ -11,9 +11,9 @@
   "@deepseek-ai/dsh-client-ui-exec-host": {
     "attr": "client-ui-exec-host",
     "pname": "dsh-client-ui-exec-host",
-    "description": "Add a New Session option that runs the Session's tool calls on a registered execution host, in a chosen directory.",
-    "descriptionZh": "新增一个新建会话选项，让会话的工具调用在选定目录里、一台已注册的执行主机上运行。",
-    "descriptionJa": "新しいセッションにオプションを追加します。セッションのツール呼び出しは、登録済みの実行ホストの、選択したディレクトリで実行されます。",
+    "description": "Add a folder on a registered host as a workspace, so its Sessions run their tool calls there.",
+    "descriptionZh": "把已注册主机上的文件夹添加为工作区，该工作区的会话在那里运行工具调用。",
+    "descriptionJa": "登録済みのホスト上のフォルダーをワークスペースとして追加します。そのワークスペースのセッションは、ツール呼び出しをそのホストで実行します。",
     "requiresWeb": true,
     "platforms": []
   },
@@ -78,15 +78,6 @@
     "descriptionZh": "在插件页添加“发现”标签页，从你添加的插件索引中浏览和安装插件。",
     "descriptionJa": "「プラグイン」に「見つける」タブを追加し、追加したプラグインインデックスからプラグインを閲覧・インストールできるようにします。",
     "requiresWeb": true,
-    "platforms": []
-  },
-  "@deepseek-ai/dsh-experimental-ralph-bundle": {
-    "attr": "experimental-ralph-bundle",
-    "pname": "dsh-experimental-ralph-bundle",
-    "description": "Ask for a Ralph loop with a goal, and the agent starts a fresh agent on it round after round until the goal is met, a blocker is reported, or the round limit is reached.",
-    "descriptionZh": "要求用 Ralph 循环完成一个目标后，智能体会一轮接一轮地启动新的智能体处理它，直到目标达成、报告受阻或达到轮次上限。",
-    "descriptionJa": "目標を指定して Ralph ループを依頼すると、エージェントは、目標が達成されるか、阻害要因が報告されるか、ラウンド数の上限に達するまで、ラウンドごとに新しいエージェントを起動してその目標に取り組ませます。",
-    "requiresWeb": false,
     "platforms": []
   },
   "@deepseek-ai/dsh-experimental-session-search": {
