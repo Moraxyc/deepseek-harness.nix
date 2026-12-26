@@ -117,19 +117,19 @@
     },
     "bundles.chat-import": {
       "pname": "dsh-chat-import",
-      "version": "0.26.10",
-      "rawVersion": "0.26.10",
-      "date": "2026-12-09",
+      "version": "0.27.0",
+      "rawVersion": "0.27.0",
+      "date": "2026-12-25",
       "src": {
         "fetcher": "github",
         "owner": "Nwflower",
         "repo": "dsh-chat-import",
-        "tag": "v0.26.10",
-        "hash": "sha256-Qi9EXHa1cbrsG8jqERG16lH9mOGQwOSJ8dQgxZwzlAE="
+        "tag": "v0.27.0",
+        "hash": "sha256-aS15nEC9/Vnf6n4nT86p1wkWzD0lv2jQe5ocIVNnwU8="
       },
       "derived": {
         "npmDepsHash": {
-          "hash": "sha256-2HvnsZPOw2VClvumwML46fcRyho6IP0o+0T5eBYjMPU="
+          "hash": "sha256-X+rlwKJt8aIogxkeLjViuaynjLQtm8Iu1cvkxt4ldQM="
         }
       },
       "fingerprint": "sha256-ob4Nyl6+TlePaKGCDGDj2qU2p0AHuRoxalxkfpIeJA4="
