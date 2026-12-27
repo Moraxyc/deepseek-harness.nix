@@ -11,8 +11,8 @@ let
     assert lib.assertMsg (lib.versionAtLeast pnpm_11.version pnpmWorkspaceDeployMinVersion)
       "dsh: pnpm_11 resolved to ${pnpm_11.version}, older than ${pnpmWorkspaceDeployMinVersion}";
     pnpm_11;
-  # Upstream release lockfiles must bypass pnpm's release-age policy and
-  # package-manager downloads.
+  # Upstream release lockfiles must bypass pnpm's release-age policy,
+  # package-manager downloads, and prebuilt runtime binaries (Nix supplies them).
   wrapFetchPnpmDeps =
     base:
     let
@@ -25,6 +25,7 @@ let
             prePnpmInstall = (args.prePnpmInstall or "") + ''
               export pnpm_config_manage_package_manager_versions=false
               export pnpm_config_minimum_release_age=0
+              export pnpm_config_runtime=false
             '';
           }
         )

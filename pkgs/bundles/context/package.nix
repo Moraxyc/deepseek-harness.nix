@@ -1,5 +1,6 @@
 {
   lib,
+  bun,
   dshSources,
   fetchPnpmDeps,
   buildDshBundle,
@@ -21,9 +22,18 @@ buildDshBundle (finalAttrs: {
 
   npmDeps = null;
   npmConfigHook = pnpmConfigHook;
+  pnpmInstallFlags = [ "--no-runtime" ];
   npmBuildScript = "build";
-  nativeBuildInputs = [ pnpm_11 ];
-  disallowedReferences = [ pnpm_11 ];
+  nativeBuildInputs = [
+    bun
+    pnpm_11
+  ];
+  disallowedReferences = [
+    bun
+    pnpm_11
+  ];
+  # 0.101.0 requires dsh >=0.3.0-rc.5, while the pinned runtime is 0.3.0-rc.4.
+  overrideDshEngineVersion = true;
   installation = dsh-runtime;
 
   installPhase = ''
@@ -50,6 +60,6 @@ buildDshBundle (finalAttrs: {
     descriptions.ja = "DeepSeek Harness のコンテキストを把握・管理するプラグイン";
     homepage = "https://github.com/bowenliang123/dsh-context";
     license = lib.licenses.asl20;
-    platforms = lib.platforms.unix;
+    platforms = bun.meta.platforms;
   };
 })
