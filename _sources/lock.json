@@ -79,19 +79,19 @@
     },
     "bundles.approve-for-me": {
       "pname": "dsh-approve-for-me",
-      "version": "0-unstable-2026-11-25",
-      "rawVersion": "1c5f901967df1b43236f54ca0b3e2f00a718adc7",
-      "date": "2026-11-25",
+      "version": "0-unstable-2026-12-27",
+      "rawVersion": "99b4e28529f1345f926c109cb3e1d63ba4f7afac",
+      "date": "2026-12-27",
       "src": {
         "fetcher": "github",
         "owner": "timeance",
         "repo": "dsh-approve-for-me",
-        "rev": "1c5f901967df1b43236f54ca0b3e2f00a718adc7",
-        "hash": "sha256-rxaRXVHScOS/f0mKpv5qLwErPqjFi0a4j5odUlxI82o="
+        "rev": "99b4e28529f1345f926c109cb3e1d63ba4f7afac",
+        "hash": "sha256-CkKUELzpf6uYoQa7G7arDhTLvRhXXC2W7WQ9qbJSdtI="
       },
       "derived": {
         "pnpmDepsHash": {
-          "hash": "sha256-AXlp1R1NhFvkJqrm6AwNUt45209M7DOPOWCZhwW58os="
+          "hash": "sha256-cd3D+0XN8/Qmxl4d7A6dLQsKpcW4JR7IAA1iDBpu4YY="
         }
       },
       "fingerprint": "sha256-ZA0MZQEcfceZndzrur02fkEs40LnqAEkGeTIdzh9vyg="
