@@ -1,7 +1,7 @@
 diff --git a/scripts/verify-i18n.ts b/scripts/verify-i18n.ts
 --- a/scripts/verify-i18n.ts
 +++ b/scripts/verify-i18n.ts
-@@ -77,7 +77,7 @@
+@@ -98,7 +98,7 @@
  }
  
  // ── 3：死 key（src/ 与 scripts/ 全量字面扫描 + 拼接前缀放行）──────────
@@ -25,7 +25,7 @@ diff --git a/scripts/verify-minimal-ui-naming.ts b/scripts/verify-minimal-ui-nam
 diff --git a/scripts/verify-protocol-single-source.ts b/scripts/verify-protocol-single-source.ts
 --- a/scripts/verify-protocol-single-source.ts
 +++ b/scripts/verify-protocol-single-source.ts
-@@ -201,17 +201,17 @@
+@@ -212,17 +212,17 @@
  // silently drop the profile out of the published npm tarball, so fail closed.
  try {
    const { TUI_PROFILE_DIR } = await import('../src/adapter/standard/registry.js')

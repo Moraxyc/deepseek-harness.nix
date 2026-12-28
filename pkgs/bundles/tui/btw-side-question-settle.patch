@@ -1,7 +1,7 @@
 diff --git a/scripts/verify-btw.tsx b/scripts/verify-btw.tsx
 --- a/scripts/verify-btw.tsx
 +++ b/scripts/verify-btw.tsx
-@@ -63,6 +63,14 @@
+@@ -72,6 +72,14 @@
  
  const delay = (ms: number) => new Promise(resolve => setTimeout(resolve, ms))
  
@@ -16,7 +16,7 @@ diff --git a/scripts/verify-btw.tsx b/scripts/verify-btw.tsx
  /** Fake channel in smoke.tsx's shape, plus the btw seams. */
  function makeChannel() {
    return {
-@@ -127,11 +135,16 @@
+@@ -136,11 +144,16 @@
      <Chat channel={channel as never} questionStore={new QuestionStore()} />,
      { stdout, stdin, stderr: new FakeStderr(), exitOnCtrlC: false, patchConsole: false },
    )
@@ -33,7 +33,7 @@ diff --git a/scripts/verify-btw.tsx b/scripts/verify-btw.tsx
    const openedMark = stdout.frames.length
    const opened = plainText(stdout.frames.slice(0, openedMark)).includes('what is the answer?')
    const streamed = plainText(stdout.frames.slice(0, openedMark)).includes('42')
-@@ -145,6 +158,7 @@
+@@ -154,6 +167,7 @@
    // repaints deltas, so earlier frames still hold the panel text)
    stdin.write(' ')
    await delay(250)
@@ -41,7 +41,7 @@ diff --git a/scripts/verify-btw.tsx b/scripts/verify-btw.tsx
    const afterClose = plainText(stdout.frames.slice(openedMark))
    const closedOk = !afterClose.includes('what is the answer?')
    channel.working = true
-@@ -153,6 +167,10 @@
+@@ -162,6 +176,10 @@
    await delay(100)
    stdin.write('\r')
    await delay(700)
@@ -52,7 +52,7 @@ diff --git a/scripts/verify-btw.tsx b/scripts/verify-btw.tsx
    const working = plainText(stdout.frames.slice(workingMark))
    const workingOk = working.includes('again?') && working.includes('42')
    const notSteered = channel.steerCalls.length === 0
-@@ -164,6 +182,7 @@
+@@ -173,6 +191,7 @@
    const closeMark = stdout.frames.length
    stdin.write(' ')
    await delay(250)
@@ -60,7 +60,7 @@ diff --git a/scripts/verify-btw.tsx b/scripts/verify-btw.tsx
    assert.ok(!plainText(stdout.frames.slice(closeMark)).includes('again?'), 'Space must dismiss the overlay')
    console.log('scenario3 Space dismisses overlay:', !plainText(stdout.frames.slice(closeMark)).includes('again?'))
  
-@@ -178,11 +197,13 @@
+@@ -187,11 +206,13 @@
      <Chat channel={channel as never} questionStore={new QuestionStore()} />,
      { stdout, stdin, stderr: new FakeStderr(), exitOnCtrlC: false, patchConsole: false },
    )

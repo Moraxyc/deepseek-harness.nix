@@ -1,0 +1,16 @@
+diff --git a/scripts/lib/acp-close-checks.ts b/scripts/lib/acp-close-checks.ts
+--- a/scripts/lib/acp-close-checks.ts
++++ b/scripts/lib/acp-close-checks.ts
+@@ -13,7 +13,11 @@
+   if (message.method === 'pending') return
+   if (message.method === 'close-input') {
+     process.stdin.destroy()
+-    try { require('node:fs').closeSync(0) } catch {}
++    try {
++      const fs = require('node:fs')
++      fs.closeSync(0)
++      fs.openSync('/dev/null', 'r')
++    } catch {}
+     setInterval(() => {}, 1000)
+   }
+   process.stdout.write(JSON.stringify({ jsonrpc: '2.0', id: message.id, result: { pid: process.pid } }) + '\n')
