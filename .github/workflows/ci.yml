@@ -35,6 +35,8 @@ jobs:
         id: filter
         uses: dorny/paths-filter@v4
         with:
+          # Required so `!pkgs/docs-site/**` excludes rather than matching unrelated paths.
+          predicate-quantifier: "some-with-excludes"
           filters: |
             packages:
               - "_sources/**"
