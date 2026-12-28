@@ -1,6 +1,6 @@
 --- a/apps/desktop/src/main.ts
 +++ b/apps/desktop/src/main.ts
-@@ -102,6 +102,15 @@
+@@ -119,6 +119,15 @@
  function quitWithoutConfirmation(): void {
    skipQuitConfirmation = true
    app.quit()
@@ -16,9 +16,9 @@
  }
  const recovery = new DesktopFatalRecovery({
    messages: () => currentDesktopLocale().messages,
-@@ -1708,7 +1717,9 @@
- 
- const ownsDesktopInstance = claimDesktopSingleInstance(app, () => { focusPrimaryWindow() })
+@@ -1862,7 +1871,9 @@
+   void appImageWork.then(() => { focusPrimaryWindow(true) })
+ }, launchIdentity)
  
 -if (ownsDesktopInstance) void app.whenReady().then(main).catch(async (error: unknown) => {
 +if (ownsDesktopInstance) void app.whenReady().then(async () => {
@@ -29,8 +29,7 @@
    const diagnosticFile = process.env.DSH_DESKTOP_DIAGNOSTIC_FILE
 --- a/apps/desktop/src/host-process.ts
 +++ b/apps/desktop/src/host-process.ts
-@@ -264,7 +264,9 @@
-       primaryRuntime ?? '',
+@@ -269,6 +269,8 @@
        ...packageManager === undefined ? [] : [packageManager.pnpm, packageManager.nodeBin],
        ...(frameReceiverPath === undefined ? [] : ['--frame-receiver-path', frameReceiverPath]),
      ], {

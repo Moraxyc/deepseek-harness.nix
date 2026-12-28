@@ -50,9 +50,13 @@ buildNpmPackage (finalAttrs: {
 
   env = {
     DSH_CLIENT_COMMIT_HASH = lib.importJSON dshSources.dsh-workspace.artifacts."client-commit.json";
+    # Local default selects tsrs (dynamically linked); typescript7 is the static binary upstream CI uses.
+    DSH_TYPESCRIPT_COMPILER = "typescript7";
     PNPM_CONFIG_MANAGE_PACKAGE_MANAGER_VERSIONS = "false";
   }
   // lib.optionalAttrs cuaIsAvailable {
+    # dsh-cua-native supplies native/bin; the checkout build requires Apple signing credentials.
+    DSH_SKIP_CUA_HELPER_BUILD = "1";
     # The signed CUA application and its receipt must retain identical bytes.
     stripExclude = "*/DSH Computer Use.app/*";
   }

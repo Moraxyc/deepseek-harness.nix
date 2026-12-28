@@ -32,8 +32,6 @@ buildDshBundle (finalAttrs: {
     bun
     pnpm_11
   ];
-  # 0.101.0 requires dsh >=0.3.0-rc.5, while the pinned runtime is 0.3.0-rc.4.
-  overrideDshEngineVersion = true;
   installation = dsh-runtime;
 
   installPhase = ''

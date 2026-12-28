@@ -98,6 +98,10 @@ managed プロファイルで無効にするには、`profiles.<name>.patch` の
 `bundles.web-app` に Schedule が含まれるようになりました。プロファイルとパッチの変更については、
 以下の `0.2.1-alpha.1` の項目にある Schedule の手順に従ってください。
 
+### `bundles.experimental-ralph-bundle`
+
+上流の `0.4.0-rc.1` で Workflow と Ralph が削除されました。バンドル一覧から `bundles.experimental-ralph-bundle` を削除してください。既存のセッションでは過去のツール呼び出しと結果を引き続き確認できます。個別のタスクの委任には `subagent` を使ってください。
+
 ### `bundles.cua-bundle`
 
 この属性は上流 `0.3.0-rc.4` で削除されました。Computer use は `bundles.web-app` の組み込みプラグイン設定（`ui-cua.enabled`）になり、macOS と Windows では `0.3.0-rc.2` から既定で有効です。バンドル一覧から `bundles.cua-bundle` を削除してください。無効のままにするには、管理モードのプロファイルに `config.enabled = false` の `ui-cua` パッチを明示します。
@@ -129,6 +133,14 @@ managed プロファイルで無効にするには、`profiles.<name>.patch` の
 セッションをまたぐメモリーには `bundles.mneme` または `bundles.mnemon` を選択してください。
 これらのバンドルを削除しても、データディレクトリに書き込まれた内容は削除されません。
 切り替える前に `$DSH_HOME` または設定したデータディレクトリをバックアップしてください。
+
+## `0.4.0-rc.1`
+
+[上流のリリースノート](https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.4.0-rc.1)を読んでください。
+
+- `optional-ralph`、`optional-ralph-workflow`、`tool-ralph`、`tool-workflow`、`workflow-ptc`、`ui-workflow-run` の上書きと `workflowEngine` の分離設定を削除し、`config.toolOrder` から `workflow` と `ralph` を削除してください。Web と SDK のプリセットではサブエージェントの行が `delegation` グループからプラグイン一覧の直下に移りました。
+- `tool-exec-host` を `exec-host-policy` に変更してください。セッション検索バンドルはホストのインデックスを使うため、`optional-session-query-sqlite` の上書きを削除してください。
+- カスタムプリセットでは従来の `config.mode` に応じて `@deepseek-ai/dsh-agent-tool-presentation` を `@deepseek-ai/dsh-tool-registry-native` または `@deepseek-ai/dsh-tool-registry-ptc` に置き換えてください。
 
 ## `0.3.0-rc.4`
 
