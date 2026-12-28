@@ -1,6 +1,6 @@
 --- a/scripts/verify-model-selection-settings.mjs
 +++ b/scripts/verify-model-selection-settings.mjs
-@@ -53,6 +53,7 @@ async function scenario(label, stages, legacy = false, watchConfig) {
+@@ -52,6 +52,7 @@ async function scenario(label, stages, legacy = false, watchConfig) {
    const ctx = new Context()
    try {
      await writeFile(file, '[]\n')

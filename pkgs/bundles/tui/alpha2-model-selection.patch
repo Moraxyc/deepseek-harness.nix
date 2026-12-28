@@ -1,6 +1,6 @@
 --- a/src/dsh-adapter/channel/extensions.ts
 +++ b/src/dsh-adapter/channel/extensions.ts
-@@ -893,6 +893,7 @@ export function attachDshExtensions(
+@@ -1049,6 +1049,7 @@ export function attachDshExtensions(
    // the active route. Keep complete child-specific routes authoritative.
    // Registered before the first bind's own `agent/request` listener.
    const disposeInheritedChildRoute = ctx.on('agent/request', async (_payload, next) => {

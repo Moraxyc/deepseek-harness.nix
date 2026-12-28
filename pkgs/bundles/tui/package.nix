@@ -14,9 +14,6 @@ buildDshBundle (finalAttrs: {
 
   patches = [
     ./alpha2-model-selection.patch
-    # dsh 0.2.2-alpha.2 dropped the list-agents export and moved tool-ralph
-    # into an optional bundle.
-    ./alpha2-liangshen-delegation.patch
     # Upstream tui already constructs detached sessions via SessionLibrary probe since 0.21.x.
     ./btw-side-question-settle.patch
     ./verify-source-files.patch
@@ -24,6 +21,9 @@ buildDshBundle (finalAttrs: {
     ./verify-serial-gates.patch
     # 0.21.x verify script needs a package scope in its tmpdir or the Loader cannot resolve the fake bundle on Linux.
     ./verify-model-selection-scope.patch
+    ./verify-acp-stderr-race.patch
+    # Rebind fd 0 to /dev/null after closeSync(0) so macOS libuv kqueue() does not reuse fd 0 and trip uv__close.
+    ./verify-acp-close-rebind-stdin.patch
     # Upstream tui gates the agent-loop row on the installed version since 0.21.x.
   ];
 

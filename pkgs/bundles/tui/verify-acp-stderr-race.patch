@@ -1,0 +1,20 @@
+diff --git a/scripts/lib/acp-upgrade-checks.ts b/scripts/lib/acp-upgrade-checks.ts
+--- a/scripts/lib/acp-upgrade-checks.ts
++++ b/scripts/lib/acp-upgrade-checks.ts
+@@ -592,9 +592,14 @@
+       ok(ring.lines().length === 1 && ring.byteLength <= 20, 'oversized single line is truncated within maxBytes')
+
+       const fakeHome = join(dir, 'diag-home')
+-      const diag = await openFake('diag-agent', 'plain', {}, { env: { ACP_TEST_FAKE_HOME: fakeHome } })
++      let onStderr: (() => void) | undefined
++      const stderrSeen = new Promise<void>(resolve => { onStderr = resolve })
++      const diag = await openFake('diag-agent', 'plain', { stderr: () => onStderr?.() }, { env: { ACP_TEST_FAKE_HOME: fakeHome } })
+       await diag.session.submit({ text: 'diag-stderr', clientMessageId: 'diag-1' }, 'turn')
+-      await diag.until(() => diag.events.some(e => e.type === 'turn.end'), 'diag turn.end')
++      await Promise.all([
++        diag.until(() => diag.events.some(e => e.type === 'turn.end'), 'diag turn.end'),
++        stderrSeen,
++      ])
+       const docLines = diag.session.capabilities.diagnostics?.lines() ?? []
+       const joined = docLines.join('\n')
+       ok(docLines.length >= 3 && joined.includes('ACP agent:') && joined.includes('[redacted]'), 'capabilities.diagnostics.lines() exposes /doctor summary and sanitized stderr')
