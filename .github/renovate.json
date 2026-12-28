@@ -20,6 +20,12 @@
   },
   "packageRules": [
     {
+      "description": "Group docs-site npm updates into one PR to reduce CI runs",
+      "matchManagers": ["npm"],
+      "matchFileNames": ["docs-site/**"],
+      "groupName": "docs-site"
+    },
+    {
       "description": "Automerge non-major dependency updates after Merge Check",
       "matchManagers": ["github-actions", "npm"],
       "matchUpdateTypes": ["patch", "minor"],
