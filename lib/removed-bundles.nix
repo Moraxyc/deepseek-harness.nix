@@ -10,6 +10,7 @@ in
   cua-mcp = "dsh: bundles.cua-mcp is no longer an official optional bundle in 0.3.0-rc.4. Upstream ships the cua-mcp profile template in the installation; run `dsh --profile cua-mcp`. Remove it from your bundle list. See ${migrationGuide}";
   deepseek-chat-import = "dsh: bundles.deepseek-chat-import is no longer an official optional bundle in 0.3.0-rc.1. Remove it from your bundle list; bundles.chat-import imports histories from other agent tools. See ${migrationGuide}";
   experimental-agent-team-profile = "dsh: bundles.experimental-agent-team-profile was removed in 0.2.2-rc.2. Remove it from your bundle list and enable Team per session in the built-in interface. See ${migrationGuide}";
+  experimental-ralph-bundle = "dsh: bundles.experimental-ralph-bundle was removed in 0.4.0-rc.1. Remove it from your bundle list and drop Ralph and Workflow overrides. See ${migrationGuide}";
   experimental-schedule-bundle = "dsh: bundles.experimental-schedule-bundle was removed in 0.2.1-alpha.1. Remove it from your bundle list; bundles.web-app now includes Schedule. See ${migrationGuide}";
   graph-memory = "dsh: bundles.graph-memory is no longer maintained in this repository. Remove it from your bundle list; keep bundles.mneme or bundles.mnemon for cross-session memory. See ${migrationGuide}";
   liang-saint-slider = "dsh: bundles.liang-saint-slider is no longer maintained in this repository. Remove it from your bundle list. See ${migrationGuide}";

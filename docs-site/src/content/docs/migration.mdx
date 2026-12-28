@@ -102,6 +102,10 @@ This attribute was removed in upstream `0.2.1-alpha.1`. Remove it from your
 bundle selections; `bundles.web-app` now includes Schedule. Follow the Schedule
 instructions in the `0.2.1-alpha.1` entry below for profile and patch changes.
 
+### `bundles.experimental-ralph-bundle`
+
+Upstream removed Workflow and Ralph in `0.4.0-rc.1`. Remove `bundles.experimental-ralph-bundle` from your bundle list. Existing sessions still show past tool calls and results. Use `subagent` to delegate individual tasks.
+
 ### `bundles.cua-bundle`
 
 This attribute was removed in upstream `0.3.0-rc.4`. Computer use is now a
@@ -141,6 +145,14 @@ implementations are deleted, so nothing of theirs is built or linked.
 For cross-session memory, select `bundles.mneme` or `bundles.mnemon`. Data these
 bundles wrote under the data directory is not deleted by removing them; back up
 `$DSH_HOME` or the configured data directory before switching.
+
+## `0.4.0-rc.1`
+
+Read the [upstream release notes](https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.4.0-rc.1).
+
+- Remove `optional-ralph`, `optional-ralph-workflow`, `tool-ralph`, `tool-workflow`, `workflow-ptc` and `ui-workflow-run` overrides. Drop `workflowEngine` isolation and remove `workflow` and `ralph` from `config.toolOrder`. In Web and SDK presets, subagent rows now sit directly in the plugin list, outside `delegation`.
+- Rename `tool-exec-host` to `exec-host-policy`. Remove `optional-session-query-sqlite` overrides: the session search bundle now uses the host index.
+- In custom presets, replace `@deepseek-ai/dsh-agent-tool-presentation` with `@deepseek-ai/dsh-tool-registry-native` or `@deepseek-ai/dsh-tool-registry-ptc` according to the old `config.mode`.
 
 ## `0.3.0-rc.4`
 

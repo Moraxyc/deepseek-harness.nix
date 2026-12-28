@@ -6,16 +6,14 @@
 +import { initializeNixProfile } from './nix-profile.ts'
  import { installFileActions } from './file-actions.ts'
  import { configurationFailure, channelSaveFailure, configurationMessage } from './update-configuration.ts'
-@@ -386,8 +387,9 @@
+@@ -421,6 +422,7 @@
  }
  
  async function main(): Promise<void> {
 +  initializeNixProfile()
-   const desktopSettings = await readDesktopSettings(app.getPath('userData'))
-   void pruneCrashReports(app.getPath('logs'))
-   const journalDirectory = process.env.DSH_DESKTOP_UPDATE_JOURNAL_DIR
-   const updateJournal = journalDirectory === undefined ? undefined : new DesktopUpdateJournal(journalDirectory, app.getVersion())
-   const resources = runtimeResources()
+   const manifest: unknown = JSON.parse(await readFile(join(app.getAppPath(), 'package.json'), 'utf8'))
+   const defaultChannel = typeof manifest === 'object' && manifest !== null
+     && 'dshDesktopUpdateChannel' in manifest && manifest.dshDesktopUpdateChannel === 'develop' ? 'develop' : 'stable'
 --- a/apps/desktop/src/paths.ts
 +++ b/apps/desktop/src/paths.ts
 @@ -16,7 +16,7 @@
@@ -40,7 +38,7 @@
      return this.withLock(() => sanitizeProfile('dsh', this.paths.profile, DESKTOP_BUNDLES))
    }
  
-@@ -82,6 +85,8 @@
+@@ -81,6 +84,8 @@
     * Load application metadata and prepare the external plugin profile without installing packages.
     */
    async applyRelease(): Promise<void> {
@@ -51,7 +49,7 @@
        readDesktopRuntime(this.runtime.dsh)
 --- a/apps/desktop-host/src/index.ts
 +++ b/apps/desktop-host/src/index.ts
-@@ -54,7 +54,7 @@
+@@ -57,7 +57,7 @@
    reportSkippedBundles('dsh', profile)
    const application = runProfile({
      environment: loadLayeredEnv('dsh'),

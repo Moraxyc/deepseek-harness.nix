@@ -106,9 +106,25 @@ let
       patch
     else
       lib.foldr (
-        operation: result:
+        operation: rest:
         let
           id = operation.id or null;
+          result =
+            if id == "tool-exec-host" then
+              lib.warn "dsh: ${location} targets tool-exec-host, renamed to exec-host-policy in 0.4.0-rc.1. See https://moraxyc.github.io/deepseek-harness.nix/migration/#040-rc1" rest
+            else
+              lib.warnIf
+                (lib.elem id [
+                  "optional-ralph"
+                  "optional-ralph-workflow"
+                  "optional-session-query-sqlite"
+                  "tool-ralph"
+                  "tool-workflow"
+                  "ui-workflow-run"
+                  "workflow-ptc"
+                ])
+                "dsh: ${location} targets ${toString id}, removed in 0.4.0-rc.1. Remove this override. See https://moraxyc.github.io/deepseek-harness.nix/migration/#040-rc1"
+                rest;
           replacement =
             {
               forge-worktree = "worktree";
