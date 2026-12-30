@@ -134,6 +134,14 @@ managed プロファイルで無効にするには、`profiles.<name>.patch` の
 これらのバンドルを削除しても、データディレクトリに書き込まれた内容は削除されません。
 切り替える前に `$DSH_HOME` または設定したデータディレクトリをバックアップしてください。
 
+## `0.4.0-rc.2`
+
+[上流の移行ガイド](https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.4.0-rc.2/docs/upgrade-guide/v0.4.0-rc.2/new-text-file-permissions/guide.md)
+
+POSIX では、`write`、`apply_patch`（`Add File`）、`ctx.fs.writeText` がテキストファイルの作成時に要求する権限が `0600` から `0644` に変わりました。`umask 022` ではディレクトリにアクセスできる他のユーザーも新しいファイルを読めます。既存のファイルを上書きするときは元の権限が維持されます。
+
+読み書きを所有者に限定するには、dsh の起動前に `umask 077` を設定してください。デスクトップ版はグラフィカルセッションのマスクを継承し、SSH ではリモートのヘルパーのマスクが適用されます。NixOS で `services.dsh.isolation.enable = true` にすると、Web サービスには `UMask=0077` が設定されます。
+
 ## `0.4.0-rc.1`
 
 [上流のリリースノート](https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.4.0-rc.1)を読んでください。

@@ -146,6 +146,14 @@ For cross-session memory, select `bundles.mneme` or `bundles.mnemon`. Data these
 bundles wrote under the data directory is not deleted by removing them; back up
 `$DSH_HOME` or the configured data directory before switching.
 
+## `0.4.0-rc.2`
+
+[Upstream migration guide](https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.4.0-rc.2/docs/upgrade-guide/v0.4.0-rc.2/new-text-file-permissions/guide.md)
+
+On POSIX, `write`, `apply_patch` (`Add File`) and `ctx.fs.writeText` now request `0644` instead of `0600` for new text files. With `umask 022`, other users who can access the directory can read them. Overwriting a file preserves its permissions.
+
+For owner-only access, set `umask 077` before starting dsh. Desktop inherits the graphical session’s mask; SSH uses the remote helper’s mask. On NixOS, `services.dsh.isolation.enable = true` already sets `UMask=0077` for the web service.
+
 ## `0.4.0-rc.1`
 
 Read the [upstream release notes](https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.4.0-rc.1).
