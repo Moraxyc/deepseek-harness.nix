@@ -92,7 +92,6 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     }}
     mv "$appDir/Contents/MacOS/Electron" "$appDir/Contents/MacOS/DeepSeek Harness"
 
-    # The desktop source has no icon; use the upstream website logo.
     iconTheme=$(mktemp -d)
     install -Dm644 "${dsh-workspace.src}/website/public/favicon.svg" \
       "$iconTheme/icons/hicolor/scalable/apps/dsh.svg"
@@ -118,6 +117,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   ''
   + ''
     rm "$runtimeRoot/default_app.asar"
+    install -Dm644 "${dsh-workspace.src}/apps/desktop/resources/icon-windows.png" "$runtimeRoot/icon.png"
 
     # The renderer app tree comes from the desktop workspace, which links its
     # dependencies into the pnpm store.
@@ -236,9 +236,9 @@ stdenvNoCC.mkDerivation (finalAttrs: {
         libGL
         stdenv.cc.cc.lib
       ]
-    }" node - <<'EOF'
+    }" node - "$runtimeRoot/icon.png" <<'EOF'
     const sharp = require("${dsh-runtime}/node_modules/sharp");
-    sharp({ create: { width: 8, height: 8, channels: 3, background: { r: 1, g: 2, b: 3 } } })
+    sharp(process.argv[2])
       .png()
       .toBuffer()
       .then((png) => console.log("dsh-desktop: sharp", sharp.versions.vips, png.length));
