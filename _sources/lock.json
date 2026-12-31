@@ -136,15 +136,15 @@
     },
     "bundles.context": {
       "pname": "dsh-context",
-      "version": "0.101.3",
-      "rawVersion": "0.101.3",
-      "date": "2026-12-29",
+      "version": "0.103.0",
+      "rawVersion": "0.103.0",
+      "date": "2026-12-31",
       "src": {
         "fetcher": "github",
         "owner": "bowenliang123",
         "repo": "dsh-context",
-        "tag": "v0.101.3",
-        "hash": "sha256-tRq2+j49z+fcQh10inbiXqjmz5wIlFMRX0Fqw36eOtU="
+        "tag": "v0.103.0",
+        "hash": "sha256-08Ms/E0fkLyDptmhCubWsdsjs9G+wQqychNlI12wWBY="
       },
       "derived": {
         "pnpmDepsHash": {
