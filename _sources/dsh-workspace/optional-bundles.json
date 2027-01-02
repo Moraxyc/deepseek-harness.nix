@@ -20,10 +20,10 @@
   "@deepseek-ai/dsh-experimental-auto-review": {
     "attr": "experimental-auto-review",
     "pname": "dsh-experimental-auto-review",
-    "description": "Adds an Auto review access mode: before each tool call, a model checks it against what you asked for, runs allowed calls at once, and holds denied calls for your approval.",
-    "descriptionZh": "提供“自动审查”访问模式：每次工具调用前，由模型对照你的要求检查，获准的调用立即运行，被拒绝的调用等你审批。",
-    "descriptionJa": "「自動認可レビュー」アクセスモードを追加します。各ツール呼び出しの前に、モデルがその呼び出しをあなたの依頼内容と照らし合わせて確認し、許可された呼び出しは即座に実行され、拒否された呼び出しはあなたの承認を待ちます。",
-    "requiresWeb": false,
+    "description": "Adds Auto mode, which uses a model to automatically judge whether the agent’s actions are dangerous before they run.",
+    "descriptionZh": "提供自动模式，在操作执行前由模型自动判断是否危险。",
+    "descriptionJa": "実行前にモデルがエージェントの操作の危険性を自動判定する自動モードを追加します。",
+    "requiresWeb": true,
     "platforms": []
   },
   "@deepseek-ai/dsh-experimental-badge-skill-bundle": {
